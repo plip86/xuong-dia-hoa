@@ -7,8 +7,8 @@ var Xuat = (function () {
   const slug = s => khong(s.replace(/[\u2e80-\u9fff]/g, c => HAN[c] ? ' ' + HAN[c] + ' ' : ' ')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'mau-in';
   const xml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
   // Thứ tự nạp: khối nhỏ nằm trên đứng sau, để chỗ chồng nhau lấy màu của khối nằm trên
-  const HANG = { de: 0, devien: 1, cot: 2, canh: 3, long: 5, guong: 6, nhuy: 7, phan: 8, hat: 9, hoavan: 10, trienvien: 11, chu: 12, trien: 13, nen: 0, khuyen: 1, vien: 6, nhan: 14 }, hang = k => HANG[k.replace(/\d+b?$/, '')] || 0;
-  const TEN = { de: 'de hoa', devien: 'hoa van de', cot: 'long dia', long: 'mat long', guong: 'guong hoa', nhuy: 'nhuy', phan: 'dau nhuy', hat: 'hat', hoavan: 'hoa van', trienvien: 'trien vien', chu: 'chu', trien: 'dau trien', nen: 'nen', khuyen: 'khuyen', vien: 'vien', nhan: 'nhan' };
+  const HANG = { than: 0, sang: 12, toi: 15, de: 0, devien: 1, cot: 2, canh: 3, long: 5, guong: 6, nhuy: 7, phan: 8, hat: 9, hoavan: 10, trienvien: 11, chu: 12, trien: 13, nen: 0, khuyen: 1, vien: 6, nhan: 14 }, hang = k => HANG[k.replace(/\d+b?$/, '')] || 0;
+  const TEN = { than: 'than', sang: 'chu va mat', toi: 'mat mui', de: 'de hoa', devien: 'hoa van de', cot: 'long dia', long: 'mat long', guong: 'guong hoa', nhuy: 'nhuy', phan: 'dau nhuy', hat: 'hat', hoavan: 'hoa van', trienvien: 'trien vien', chu: 'chu', trien: 'dau trien', nen: 'nen', khuyen: 'khuyen', vien: 'vien', nhan: 'nhan' };
   const ten = k => { const m = /^canh(\d+)(b?)$/.exec(k); return m ? `canh vong ${+m[1] + 1}${m[2] ? ' mau 2' : ''}` : TEN[k.replace(/\d+$/, '')] + (/\d+$/.test(k) ? ' ' + (+/\d+$/.exec(k)[0] + 1) : ''); };
 
   // Gộp các khối của một vật thành từng nhóm: theo màu nhựa, theo bộ phận, hoặc gộp hết. Đáy vật về đúng mặt bàn.
