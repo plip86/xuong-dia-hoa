@@ -1,6 +1,6 @@
 // Thợ dựng hình chạy ở luồng phụ: dựng khối theo từng món, tính bóng, soi in, xếp bàn, xuất file, vẽ hình nhỏ cho bảng chọn.
 /* global Hinh, Canh, Van, Net, Noi, Mat, De, Hoa, Kiem, Mau, Treo, Xuat, importScripts */
-if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=ba38134a', 'canh.js?v=ba38134a', 'van.js?v=ba38134a', 'net.js?v=ba38134a', 'noi.js?v=ba38134a', 'mat.js?v=ba38134a', 'de.js?v=ba38134a', 'hoa.js?v=ba38134a', 'kiem.js?v=ba38134a', 'mau.js?v=ba38134a', 'nai.js?v=ba38134a', 'treo.js?v=ba38134a', 'xuat.js?v=ba38134a');
+if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=b387dbcc', 'canh.js?v=b387dbcc', 'van.js?v=b387dbcc', 'net.js?v=b387dbcc', 'noi.js?v=b387dbcc', 'mat.js?v=b387dbcc', 'de.js?v=b387dbcc', 'hoa.js?v=b387dbcc', 'kiem.js?v=b387dbcc', 'mau.js?v=b387dbcc', 'nai.js?v=b387dbcc', 'treo.js?v=b387dbcc', 'xuat.js?v=b387dbcc');
 (function () {
   'use strict';
   const H = Hinh, NONE = H.NONE, I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], doi = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], nhan4 = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]); return o; };
