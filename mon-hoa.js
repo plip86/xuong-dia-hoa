@@ -59,7 +59,7 @@
     mau() {
       const L = Mau.BO.filter(b => b.d.loai === d.loai);
       return [h('h2', null, 'Mẫu có sẵn'), h('div', { class: 'ba', role: 'group', 'aria-label': 'Loại hoa' }, Object.keys(Mau.LOAI).map(k => h('button', { type: 'button', 'aria-pressed': String(d.loai === k), onclick: () => { if (d.loai !== k) { vong = -1; thay(Mau.BO.find(x => x.d.loai === k).d, { giuMay: true }); } } }, hoaNho(k), Mau.LOAI[k].ten.replace('Hoa ', '').replace(/^./, c => c.toUpperCase())))),
-        h('div', { class: 'mau' }, L.map(b => h('button', { type: 'button', 'aria-pressed': String(d.ten === b.d.ten), onclick: () => { vong = -1; thay(b.d, { giuMay: true }); } }, h('img', { src: ANH_MAU[b.id], alt: '', loading: 'lazy' }), h('span', null, h('b', null, b.d.ten), h('small', null, b.ta))))),
+        h('div', { class: 'mau' }, L.map(b => h('button', { type: 'button', 'aria-pressed': String(d.ten === b.d.ten && d.tenTheo === b.id), onclick: () => { vong = -1; thay(b.d, { giuMay: true }); } }, h('img', { src: ANH_MAU[b.id], alt: '', loading: 'lazy' }), h('span', null, h('b', null, b.d.ten), h('small', null, b.ta))))),
         h('h3', null, 'Cỡ đĩa'), truot({ ten: 'Đường kính', min: 80, max: 330, buoc: 1, dv: 'mm', lay: () => d.D, dat: v => { d.D = v; } }), truot({ ten: 'Chiều cao hoa', min: 12, max: 160, buoc: 1, dv: 'mm', lay: () => d.H, dat: v => { d.H = v; } }), h('div', null, nut('Gieo mẫu ngẫu nhiên', gieo, { hinh: 'gieo', cls: 'rong' })), h('h3', null, 'Bộ màu có sẵn'), boMau(Mau.BANG, id => Object.assign(d, Mau.nhua(id)))];
     },
     canh() {
@@ -117,7 +117,7 @@
 
   const chonCua = k => ({ canh: { khoa: 'canh' + vong, nhom: 'canh', f: p => p.nhom === 'canh' && (vong < 0 || p.vong === vong) }, mat: { khoa: 'mat', nhom: 'mat', f: p => p.nhom === 'mat' }, chu: d.chu.length ? { khoa: 'chu0', nhom: 'chu', so: 0, f: p => p.nhom === 'chu' && p.so === 0 } : null, trien: d.vien.length ? { khoa: 'vien', nhom: 'vien', f: p => p.nhom === 'vien' } : null, de: { khoa: 'de', nhom: 'de', f: p => p.nhom === 'de' } })[k] || null;
   XM.dangKy({
-    id: 'hoa', ten: 'Đĩa hoa', chuan: Mau.chuan, macDinh: () => Mau.lay('sen-phuc'), nap: x => { d = x; vong = Math.min(vong, d.vong.length - 1); }, soCuon: Mau.soCuon, bang, chonCua,
+    id: 'hoa', ten: 'Đĩa hoa', chuan: Mau.chuan, datTen: Mau.datTen, tenGoc: Mau.tenGoc, macDinh: () => Mau.lay('sen-phuc'), nap: x => { d = x; vong = Math.min(vong, d.vong.length - 1); }, soCuon: Mau.soCuon, bang, chonCua,
     muc: { mau: { ten: 'Mẫu', nhom: p => p.vat === 'dia', nhin: [.42, .72], anh: ANH_MAU['sen-phuc'] }, canh: { ten: 'Cánh', nhom: p => p.nhom === 'canh' && p.vong === 0, nhin: [.2, 1.1] }, mat: { ten: 'Mặt hoa', nhom: p => p.nhom === 'mat', nhin: [.42, .95] }, chu: { ten: 'Chữ', nhom: p => p.nhom === 'chu', nhin: [.15, 1.05] }, trien: { ten: 'Triện', nhom: p => p.nhom === 'vien' || p.nhom === 'trien', nhin: [.42, .95] }, de: { ten: 'Đế', nhom: p => p.nhom === 'de', nhin: [.42, .35] } },
     goc: [['nghieng', 'Nghiêng'], ['tren', 'Trên'], ['canh', 'Cạnh'], ['day', 'Đáy']], huong: { nghieng: { y: .42, p: .72 }, tren: { y: 0, p: Math.PI / 2 - .001 }, canh: { y: .2, p: .1 }, day: { y: .42, p: -.95 } }, canh: () => 'chinh',
     goi: gan => Object.assign({}, d, { chu: d.chu.map(gan), trien: d.trien.map(gan) }),

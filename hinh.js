@@ -185,6 +185,11 @@ var Hinh = (function () {
     return { F, G, held: kind, fine, pass: pass + 1 };
   }
 
-  return { TAU, RAD, clamp, mix, smooth, rng, plan, adapt, slab, normals, revolve, turn, join, volume, bounds, weld, open, Map2, NONE, underfill, legs, drain };
+  // Tên bản vẽ đi theo chữ trên mẫu cho tới khi người dùng tự đặt tên. d.tenTheo: mã mẫu gốc, chuỗi rỗng là tên tự đặt.
+  // chu(d): chữ chính trên mẫu; ghep(mẫu, chữ): tên khi chữ đã khác mẫu gốc
+  function datTen(d, BO, chu, ghep) { const b = BO.find(x => x.id === d.tenTheo); if (!b) { d.tenTheo = ''; return d; } const c = chu(d); d.ten = (c === chu(b.d) ? b.d.ten : ghep(b, c)).slice(0, 60); return d; }
+  const tenTheoCu = (d, o, BO) => typeof d.tenTheo === 'string' ? d.tenTheo : (BO.find(b => b.d.ten === o.ten) || { id: '' }).id; // bản lưu trước đây chưa có tenTheo
+
+  return { datTen, tenTheoCu, TAU, RAD, clamp, mix, smooth, rng, plan, adapt, slab, normals, revolve, turn, join, volume, bounds, weld, open, Map2, NONE, underfill, legs, drain };
 })();
 if (typeof module !== 'undefined') module.exports = Hinh;

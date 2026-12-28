@@ -2,7 +2,7 @@
 // Mọi số đo là mm hoặc % như ghi ở từng ô chỉnh. Vòng 0 là vòng cánh ngoài cùng.
 var Mau = (function () {
   'use strict';
-  const chep = o => JSON.parse(JSON.stringify(o));
+  const chep = o => JSON.parse(JSON.stringify(o)), H = typeof module !== 'undefined' ? require('./hinh.js') : Hinh;
   const VAN = { kieu: 'sen', so: 12, rong: 1, cao: .6, chim: false, mat: 'trong', tu: 5, den: 94, phong: 100 };
   const VONG = { n: 9, xoay: 0, goc: 8, nang: 0, vuon: 100, cao: 60, a0: 40, a1: 48, phinh: 36, uon: 0, rong: 100, nhon: 52, bung: 46, eo: 52, that: 25, vai: 35, khum: 34, mep: 0, gon: 0, gonSo: 3, ranh: .5, xoan: 0, lom: 0, lomRong: 40, day0: 5, day1: 3, tn: 0, suong: 0, van: VAN, giua: { rong: 0, cao: 0 }, vien: { rong: 0, cao: 0, hai: false }, mau2: { kieu: 'khong', muc: 30 } };
   const DE = { kieu: 'khong', cao: 8, rong: 100, chan: 92, cong: 0, eo: 45, mui: 0, muiSau: 40, vien: 'khong', vienRong: 6, vienNoi: .8, vuon: 60, roi: false };
@@ -13,15 +13,18 @@ var Mau = (function () {
   const MAY = { dau: .4, line: .42, lop: .2, goc: 42, dap: true, nhua: 'PETG', may: 'a1', bx: 256, by: 256, bz: 256 };
   // Màu đi theo cuộn nhựa: cuon là danh sách màu nhựa, gan cho biết phần nào dùng cuộn số mấy (đếm từ 0)
   const GAN = { canh: 0, canhb: 1, cot: 0, long: 0, guong: 1, nhuy: 1, phan: 1, hat: 1, hoavan: 1, trienvien: 1, chu: 2, trien: 2, de: 3, devien: 1 }; // khóa có thêm số (canh1, chu0) thì đè lên khóa chung
-  const GOC = { loai: 'sen', ten: 'Đĩa hoa', D: 200, H: 52, long: 48, day: 2.4, thanh: 8, hat: 1, may: MAY, de: DE, mat: MAT, chu: [], vien: [], trien: [], vong: [VONG], cuon: ['#efa0bd', '#ecb93a', '#b3201a', '#3c8a4c'], gan: GAN };
+  const GOC = { loai: 'sen', ten: 'Đĩa hoa', tenTheo: '', D: 200, H: 52, long: 48, day: 2.4, thanh: 8, hat: 1, may: MAY, de: DE, mat: MAT, chu: [], vien: [], trien: [], vong: [VONG], cuon: ['#efa0bd', '#ecb93a', '#b3201a', '#3c8a4c'], gan: GAN };
   // Trộn phần chỉnh vào phần gốc, chỉ nhận đúng khóa và đúng kiểu dữ liệu
   const tron = (goc, sua) => { const o = {}; for (const k in goc) { const a = goc[k], b = sua ? sua[k] : undefined; if (Array.isArray(a)) o[k] = Array.isArray(b) ? chep(b) : chep(a); else if (a && typeof a === 'object') o[k] = tron(a, b && typeof b === 'object' ? b : {}); else o[k] = b === undefined || b === null || typeof b !== typeof a || (typeof b === 'number' && !isFinite(b)) ? a : b; } return o; };
   const anh = a => a && a.w > 0 && a.h > 0 && a.w <= 600 && a.h <= 600 && typeof a.b64 === 'string' ? { id: String(a.id || a.b64.length + a.b64.slice(40, 60)), w: a.w | 0, h: a.h | 0, b64: a.b64 } : undefined;
   function chuan(d) { // bản vẽ bất kỳ (mẫu, file người dùng mở) → bản vẽ đủ khóa
     d = d || {}; const o = tron(GOC, d); o.vong = (Array.isArray(d.vong) && d.vong.length ? d.vong : [{}]).slice(0, 5).map(v => { const r = tron(VONG, v); r.n = Math.max(3, Math.min(24, Math.round(r.n))); const a = v && v.van && anh(v.van.anh); if (a) r.van.anh = a; return r; });
     const list = (L, G) => (Array.isArray(L) ? L : []).slice(0, 8).map(t => tron(G, t)); o.chu = list(d.chu, CHU); o.vien = list(d.vien, VIEN); o.trien = list(d.trien, TRIEN); const m = d.mat && anh(d.mat.anh); if (m) o.mat.anh = m;
-    const hop = x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x); o.cuon = (Array.isArray(d.cuon) ? d.cuon : []).filter(hop).slice(0, 8).map(x => x.toLowerCase()); if (!o.cuon.length) o.cuon = GOC.cuon.slice(); const G = d.gan || {}; o.gan = {}; for (const k in GAN) o.gan[k] = GAN[k]; for (const k in G) if (/^[a-z]+\d?b?$/.test(k) && Number.isInteger(G[k])) o.gan[k] = G[k]; for (const k in o.gan) o.gan[k] = Math.max(0, Math.min(o.cuon.length - 1, o.gan[k])); if (!LOAI[o.loai]) o.loai = 'sen'; return o;
+    const hop = x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x); o.cuon = (Array.isArray(d.cuon) ? d.cuon : []).filter(hop).slice(0, 8).map(x => x.toLowerCase()); if (!o.cuon.length) o.cuon = GOC.cuon.slice(); const G = d.gan || {}; o.gan = {}; for (const k in GAN) o.gan[k] = GAN[k]; for (const k in G) if (/^[a-z]+\d?b?$/.test(k) && Number.isInteger(G[k])) o.gan[k] = G[k]; for (const k in o.gan) o.gan[k] = Math.max(0, Math.min(o.cuon.length - 1, o.gan[k])); if (!LOAI[o.loai]) o.loai = 'sen'; o.tenTheo = H.tenTheoCu(d, o, BO); return datTen(o);
   }
+  // Chữ chính của đĩa: chữ giữa lòng, rồi tới chữ Thọ tròn hay song hỷ, rồi tới dấu triện
+  const co1 = (L, G) => (L || []).map(t => Object.assign({}, G, t)).filter(t => t.bat && (t.noi || '').trim()), chuChinh = d => { const t = co1(d.chu, CHU).find(x => x.kieu !== 'vong'), k = d.mat && d.mat.kieu, r = co1(d.trien, TRIEN)[0]; return t ? t.noi.replace(/\s+/g, ' ').trim() : k === 'tho' ? 'Thọ' : k === 'hy' ? 'song hỷ' : r ? r.noi.replace(/\s+/g, ' ').trim() : ''; };
+  const TENGOC = { 'sen-phuc': 'Sen', 'sen-dai': 'Đài sen', 'sen-tho': 'Sen', 'mai-loc': 'Mai', 'dao-xuan': 'Đào', 'dao-hy': 'Đào' }, datTen = d => H.datTen(d, BO, chuChinh, (b, c) => { const g = TENGOC[b.id] || b.d.ten; return c ? g + ' ' + c : /\s/.test(g) ? g : LOAI[d.loai].dia; }), tenGoc = d => BO.find(b => b.d.loai === d.loai).id;
   // Khóa màu của một phần (canh0, canh1b, chu2, guong…) → số cuộn nhựa, màu
   const ho = k => { const m = /^canh\d+(b?)$/.exec(k); return m ? (m[1] ? 'canhb' : 'canh') : k.replace(/\d+$/, ''); };
   const soCuon = (d, k) => { const g = d.gan[k] !== undefined ? d.gan[k] : d.gan[ho(k)]; return g === undefined ? 0 : Math.min(g, d.cuon.length - 1); }, mauCua = (d, k) => d.cuon[soCuon(d, k)];
@@ -78,6 +81,6 @@ var Mau = (function () {
     if (d.long > 40) { const k = c(['nhuy', 'nhuy', 'trong', 'mai-may', 'xoay', 'tho', 'tron']); d.mat = k === 'nhuy' ? { so: n(28, 52), tamRong: n(52, 74), hatKieu: co(.3) ? 'lo' : 'noi' } : k === 'mai-may' ? { kieu: k, nen: true, cao: 1.4 } : k === 'trong' ? { kieu: k, nen: true, cao: 1 } : { kieu: k, cao: 1, rong: k === 'tho' ? 66 : 92, so2: n(6, 10), nen: co(.4) }; if (k === 'nhuy' || k === 'mai-may' || k === 'tron') if (co(.75)) d.chu = [{ noi: c(['Phúc', 'Lộc', 'Thọ', 'Tài', 'An', 'Xuân', 'Tâm', 'Đức']), co: k === 'mai-may' ? 78 : k === 'tron' ? 72 : 100 }]; if (k === 'tho' || k === 'tron') d.vien = [{ kieu: c(['hoi-van', 'canh-sen', 'may', 'day-leo', 'hoa-nho', 'chu-t', 'song']), o: 98, rong: 6.5 }]; }
     const e = c(['khong', 'khong', 'vanh', 'mui', loai === 'sen' ? 'la-sen' : 'dai', 'cao']); d.de = e === 'vanh' ? { kieu: e, cao: 8, rong: 101, chan: 104, vien: co(.5) ? c(['hoi-van', 'rang', 'song']) : 'khong', vienRong: 5 } : e === 'mui' ? { kieu: e, cao: 6, mui: d.vong[0].n, rong: 107, chan: 104 } : e === 'la-sen' ? { kieu: e, cao: 1.6, rong: 134, mui: 9 } : e === 'cao' ? { kieu: e, cao: n(32, 46), rong: 101, chan: n(92, 104), eo: n(50, 66) } : { kieu: e }; d.ten = LOAI[loai].dia + ' ' + d.hat; return chuan(d);
   }
-  return { GOC, VONG, VAN, DE, MAT, CHU, VIEN, TRIEN, MAY, GAN, LOAI, BANG, BO, chuan, lay, ngau, chep, tron, nhua, ho, soCuon, mauCua };
+  return { GOC, VONG, VAN, DE, MAT, CHU, VIEN, TRIEN, MAY, GAN, LOAI, BANG, BO, datTen, tenGoc, chuan, lay, ngau, chep, tron, nhua, ho, soCuon, mauCua };
 })();
 if (typeof module !== 'undefined') module.exports = Mau;

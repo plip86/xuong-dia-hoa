@@ -3,7 +3,8 @@ var Xuat = (function () {
   'use strict';
   const node = typeof module !== 'undefined', H = node ? require('./hinh.js') : Hinh, chu = new TextEncoder();
   const khong = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D'); // bỏ dấu
-  const slug = s => khong(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'mau-in';
+  const HAN = { 福: 'phuc', 祿: 'loc', 禄: 'loc', 壽: 'tho', 寿: 'tho', 喜: 'hy', 囍: 'song hy', 春: 'xuan', 財: 'tai', 财: 'tai', 安: 'an', 康: 'khang', 吉: 'cat', 祥: 'tuong', 德: 'duc', 心: 'tam', 忍: 'nhan', 進: 'tien', 寶: 'bao', 宝: 'bao', 新: 'tan', 年: 'nien', 大: 'dai', 利: 'loi', 萬: 'van', 万: 'van', 事: 'su', 如: 'nhu', 意: 'y', 平: 'binh', 和: 'hoa', 龍: 'long', 龙: 'long', 鳳: 'phung', 羊: 'duong', 馬: 'ma', 金: 'kim', 玉: 'ngoc', 滿: 'man', 堂: 'duong', 招: 'chieu', 發: 'phat', 发: 'phat', 旺: 'vuong', 興: 'hung', 貴: 'quy', 富: 'phu', 樂: 'lac', 蓮: 'lien' }; // tên file không giữ được chữ Hán nên ghi âm Hán Việt
+  const slug = s => khong(s.replace(/[\u2e80-\u9fff]/g, c => HAN[c] ? ' ' + HAN[c] + ' ' : ' ')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'mau-in';
   const xml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
   // Thứ tự nạp: khối nhỏ nằm trên đứng sau, để chỗ chồng nhau lấy màu của khối nằm trên
   const HANG = { de: 0, devien: 1, cot: 2, canh: 3, long: 5, guong: 6, nhuy: 7, phan: 8, hat: 9, hoavan: 10, trienvien: 11, chu: 12, trien: 13, nen: 0, khuyen: 1, vien: 6, nhan: 14 }, hang = k => HANG[k.replace(/\d+b?$/, '')] || 0;

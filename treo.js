@@ -38,7 +38,7 @@ var Treo = (function () {
   // ---------- Bản vẽ ----------
   const chep = o => JSON.parse(JSON.stringify(o)), MAY = { dau: .4, line: .42, lop: .12, goc: 42, dap: true, nhua: 'PETG', may: 'a1', bx: 256, by: 256, bz: 256 };
   const GAN = { nen: 0, khuyen: 0, vien: 1, hoavan: 1, chu: 1, nhan: 2 };
-  const GOC = { mon: 'treo', ten: 'Mặt Phúc', chu: { bat: true, noi: 'Phúc', phong: 'tay', dam: false, co: 100, cao: 2.4, lung: 'tron', dx: 0, dy: 0, xoay: 0 }, hoa: { bat: true, kieu: 'mai-may', cao: 1.5 }, vien: { bat: true, kieu: 'goc', cao: .8, ke: true, dam: 100 }, nen: { hinh: 'tron', day: 3.6, khuyen: 'duoi' }, nhan: { bat: true, cach: 'ngam', ho: .35, day: 2.4, cao: 10, vi: 22, xa: 0, truot: .2 }, nai: [{ cm: 25, co: 90 }, { cm: 20, co: 90 }, { cm: 15, co: 65 }], xem: 0, may: MAY, cuon: ['#c0231d', '#e3ab2e', '#f4c20d'], gan: GAN };
+  const GOC = { mon: 'treo', ten: 'Mặt Phúc', tenTheo: '', chu: { bat: true, noi: 'Phúc', phong: 'tay', dam: false, co: 100, cao: 2.4, lung: 'tron', dx: 0, dy: 0, xoay: 0 }, hoa: { bat: true, kieu: 'mai-may', cao: 1.5 }, vien: { bat: true, kieu: 'goc', cao: .8, ke: true, dam: 100 }, nen: { hinh: 'tron', day: 3.6, khuyen: 'duoi' }, nhan: { bat: true, cach: 'ngam', ho: .35, day: 2.4, cao: 10, vi: 22, xa: 0, truot: .2 }, nai: [{ cm: 25, co: 90 }, { cm: 20, co: 90 }, { cm: 15, co: 65 }], xem: 0, may: MAY, cuon: ['#c0231d', '#e3ab2e', '#f4c20d'], gan: GAN };
   const BANG = { 'do-vang': { ten: 'Đỏ vàng', cuon: ['#c0231d', '#e3ab2e', '#f4c20d'], gan: {} }, 'vang-do': { ten: 'Vàng đỏ', cuon: ['#efb52c', '#b71f1a', '#f4c20d'], gan: {} }, 'den-vang': { ten: 'Đen vàng', cuon: ['#23211f', '#d9a531', '#f4c20d'], gan: {} }, 'ngoc-vang': { ten: 'Xanh ngọc', cuon: ['#0f6b57', '#e6c15a', '#f4c20d'], gan: {} }, 'do-trang': { ten: 'Đỏ trắng', cuon: ['#c0231d', '#f6f2e8', '#f4c20d'], gan: {} }, 'hong-vang': { ten: 'Hồng đào', cuon: ['#d8467c', '#fbe3a1', '#f4c20d'], gan: {} } };
   const HINH = { tron: { ten: 'Tròn', trong: 1 }, mai: { ten: 'Hoa mai', trong: .885 }, cuc: { ten: 'Hoa cúc', trong: .93 }, bat: { ten: 'Bát giác', trong: .915 }, vuong: { ten: 'Vuông bo góc', trong: 1 } };
   const VIEN = Object.assign({ goc: 'Hồi văn hoa nhỏ' }, ...Object.keys(O.DAI).map(k => ({ [k]: O.DAI[k].ten })));
@@ -46,8 +46,9 @@ var Treo = (function () {
   function chuan(d) {
     d = d || {}; const o = tron(GOC, d); o.mon = 'treo'; o.nai = o.nai.filter(s => s && s.cm > 0 && s.co > 0).slice(0, 6).map(s => ({ cm: clamp(Math.round(s.cm * 2) / 2, 8, 60), co: clamp(Math.round(s.co), 40, 160) })); if (!o.nai.length) o.nai = chep(GOC.nai); o.nai.sort((a, b) => b.cm - a.cm); o.xem = clamp(Math.round(o.xem), 0, o.nai.length - 1);
     if (!HINH[o.nen.hinh]) o.nen.hinh = 'tron'; if (!VIEN[o.vien.kieu]) o.vien.kieu = 'goc'; if (!['ngam', 'truot', 'lien'].includes(o.nhan.cach)) o.nhan.cach = 'ngam'; o.nen.day = clamp(o.nen.day, 2.4, 8);
-    o.cuon = o.cuon.filter(x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 8).map(x => x.toLowerCase()); if (!o.cuon.length) o.cuon = GOC.cuon.slice(); for (const k in GAN) { const v = d.gan && Number.isInteger(d.gan[k]) ? d.gan[k] : GAN[k]; o.gan[k] = clamp(v, 0, o.cuon.length - 1); } return o;
+    o.cuon = o.cuon.filter(x => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)).slice(0, 8).map(x => x.toLowerCase()); if (!o.cuon.length) o.cuon = GOC.cuon.slice(); for (const k in GAN) { const v = d.gan && Number.isInteger(d.gan[k]) ? d.gan[k] : GAN[k]; o.gan[k] = clamp(v, 0, o.cuon.length - 1); } o.tenTheo = H.tenTheoCu(d, o, BO); return datTen(o);
   }
+  const chuChinh = d => { const u = Object.assign({}, GOC.chu, d.chu); return u.bat ? (u.noi || '').replace(/\s+/g, ' ').trim() : ''; }, datTen = d => H.datTen(d, BO, chuChinh, (b, c) => c ? 'Mặt ' + c : 'Mặt không chữ'), tenGoc = () => 'mat-phuc';
   const soCuon = (d, k) => Math.min(d.gan[k] === undefined ? 0 : d.gan[k], d.cuon.length - 1), nhua = (id, cuon, gan) => ({ cuon: cuon || BANG[id].cuon.slice(), gan: Object.assign({}, GAN, BANG[id].gan, gan) });
   const BO = [
     { id: 'mat-phuc', ta: 'Hồi văn, mai, mây, đồng tiền', d: { ten: 'Mặt Phúc' } },
@@ -156,6 +157,6 @@ var Treo = (function () {
     else if (x.loai === 'thu') { const m = thu(d); parts = [{ nhom: 'nen', mau: 'nen', ten: 'tam thu', m: H.turn(m.tam, 0, 0, 0, d.nhan.cao / 2 + 4) }, { nhom: 'nhan', mau: 'nhan', ten: 'luoi thu', m: H.turn(m.luoi, 0, 0, 0, -d.nhan.cao / 2 - 9) }]; ve = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; }
     return { parts, note, net, ve };
   }
-  return { GOC, GAN, MAY, BANG, BO, HINH, VIEN, chuan, lay, nhua, soCuon, mauCua: (d, k) => d.cuon[soCuon(d, k)], chep, doNai, goiNai, moNai, datNai, nai, cho, nhan, mat, mon, dungMon, bao, phap, lat, thu, lop };
+  return { GOC, GAN, MAY, BANG, BO, HINH, VIEN, datTen, tenGoc, chuan, lay, nhua, soCuon, mauCua: (d, k) => d.cuon[soCuon(d, k)], chep, doNai, goiNai, moNai, datNai, nai, cho, nhan, mat, mon, dungMon, bao, phap, lat, thu, lop };
 })();
 if (typeof module !== 'undefined') module.exports = Treo;
