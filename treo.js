@@ -3,7 +3,7 @@
 var Treo = (function () {
   'use strict';
   const node = typeof module !== 'undefined', H = node ? require('./hinh.js') : Hinh, N = node ? require('./net.js') : Net, O = node ? require('./noi.js') : Noi, NAI = node ? (() => { try { return require('./nai.js'); } catch (e) { return null; } })() : (typeof Nai === 'undefined' ? null : Nai);
-  const { TAU, RAD, clamp, mix, smooth } = H, M = 96, CO = 7, CHIM = .25; // M: số hướng dò quanh quả, CO: nửa bề rộng cổ lưỡi trượt, CHIM: chân nét cắm vào nền
+  const { TAU, RAD, clamp, mix, smooth } = H, M = 96, CO = 7, CHIM = .25; // M: số hướng dò quanh quả, CO: nửa bề rộng cổ lưỡi trượt, CHIM: phần chân nét gọt bỏ cho dáng phù điêu giữ nguyên
 
   // ---------- Pháp tuyến có tách nếp gấp ----------
   function phap(m, goc) {
@@ -129,8 +129,9 @@ var Treo = (function () {
     const c = nh.bat ? { ry: nh.vi / 100 * co } : null, ranh = c && nh.cach !== 'lien' && duCho(bk, nh.cach, c.ry, nh.cao, D) ? nh.cach === 'truot' ? ranhTruot(c.ry, nh.cao, D, nh.truot) : ngam(c.ry, nh.cao, D) : null;
     const sg = d.nen.hinh === 'tron' ? 256 : 400, ngoai = Array.from({ length: sg }, (_, i) => { const a = i / sg * TAU, r = bk(a); return [r * Math.cos(a), r * Math.sin(a)]; }); put('nen', 'nen', phap(tam(ngoai, t, Math.min(.8, t / 3), ranh), 30));
     for (const s of d.nen.khuyen === 'khong' ? [] : d.nen.khuyen === 'duoi' ? [-1] : d.nen.khuyen === 'tren' ? [1] : [1, -1]) { const r = 4.2, l = 2.1, y = s * (bk(s * Math.PI / 2) + r * .55); put('khuyen', 'khuyen', H.turn(H.revolve([[l, 0], [r, 0], [r, t * .75], [l, t * .75]], 56), 0, 0, 0, y)); }
+    // Nét nổi đặt đúng lên mặt nền, không cắm chân vào: nền in liền một mặt phẳng xong hết rồi máy mới đổi sang màu nét nổi.
     // mỗi lớp nổi dựng riêng và nhớ lại: đổi nhẫn hay đổi chữ thì không phải dựng lại hoa văn
-    const nen = () => new O.Nen(R + 1, q.kb), chung = [co, d.nen.hinh, t, q.n, q.kb, q.tol], dung = (nhom, ten, khoa, f, mep) => { const m = nhoLai(JSON.stringify([nhom, chung, khoa]), () => { const F = nen(); f(F); return F.used ? O.khoi(F, () => t - CHIM, 0, q.tol, { thap: .12, mep }) : { trong: true }; }); if (!m.trong) put(nhom, ten, m); };
+    const nen = () => new O.Nen(R + 1, q.kb), chung = [co, d.nen.hinh, t, q.n, q.kb, q.tol], dung = (nhom, ten, khoa, f, mep) => { const m = nhoLai(JSON.stringify([nhom, chung, khoa]), () => { const F = nen(); f(F); return F.used ? O.khoi(F, () => t, 0, q.tol, { thap: .12, mep, ha: CHIM }) : { trong: true }; }); if (!m.trong) put(nhom, ten, m); };
     const L = lop(d, q.n, line * 1.02 / Rv / (d.chu.co / 100)), v = d.vien; if (L.vien) { dung('vien', 'vien', ['goc', v.cao], F => { F.lay(L.vien, Rv); lungChu(F, 'tron', v.cao + CHIM); }, .42); net.push(['Nét hồi văn', .0176 * Rv]); }
     else if (v.bat) { const w0 = Math.min(line, Math.max(line, .0165 * Rv)), a = v.ke ? .818 : .80, b = v.ke ? .92 : .965; dung('vien', 'vien', [v, line], F => { if (v.ke) for (const [r, w] of [[.957, .043], [.786, .033]]) O.vanh(F, r * Rv, Math.max(2 * line, w * Rv), v.cao * 1.25 + CHIM, true); O.dai(F, v.kieu, a * Rv, (b - a) * Rv, v.cao + CHIM, w0, { dam: v.dam / 100, phang: true }); }); net.push(['Nét viền', 2 * Math.max(w0, (b - a) * Rv * (O.DAI[v.kieu].dam || .1) * v.dam / 100)]); }
     if (L.hoavan) { dung('hoavan', 'hoa van', [d.hoa.cao], F => { F.lay(L.hoavan, Rv); lungChu(F, 'tron', d.hoa.cao + CHIM); }, .4); net.push(['Cành và gân hoa', .016 * Rv]); }

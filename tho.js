@@ -1,6 +1,6 @@
 // Thợ dựng hình chạy ở luồng phụ: dựng khối theo từng món, tính bóng, soi in, xếp bàn, xuất file, vẽ hình nhỏ cho bảng chọn.
 /* global Hinh, Canh, Van, Net, Noi, Mat, De, Hoa, Kiem, Mau, Treo, Xuat, importScripts */
-if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=b387dbcc', 'canh.js?v=b387dbcc', 'van.js?v=b387dbcc', 'net.js?v=b387dbcc', 'noi.js?v=b387dbcc', 'mat.js?v=b387dbcc', 'de.js?v=b387dbcc', 'hoa.js?v=b387dbcc', 'kiem.js?v=b387dbcc', 'mau.js?v=b387dbcc', 'nai.js?v=b387dbcc', 'treo.js?v=b387dbcc', 'xuat.js?v=b387dbcc');
+if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=27c697d9', 'canh.js?v=27c697d9', 'van.js?v=27c697d9', 'net.js?v=27c697d9', 'noi.js?v=27c697d9', 'mat.js?v=27c697d9', 'de.js?v=27c697d9', 'hoa.js?v=27c697d9', 'kiem.js?v=27c697d9', 'mau.js?v=27c697d9', 'nai.js?v=27c697d9', 'treo.js?v=27c697d9', 'xuat.js?v=27c697d9');
 (function () {
   'use strict';
   const H = Hinh, NONE = H.NONE, I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], doi = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], nhan4 = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]); return o; };
@@ -61,8 +61,14 @@ if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScr
   function khung(v) { const P = []; for (const p of v.parts) for (const a of p.at) { const c = Math.cos(a), s = Math.sin(a), Q = p.m.pos, st = Math.max(1, Math.floor(Q.length / 3 / 12000)) * 3; for (let i = 0; i < Q.length; i += st) P.push(Q[i] * c - Q[i + 1] * s, Q[i] * s + Q[i + 1] * c); } const box = a => { const c = Math.cos(a), s = Math.sin(a); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < P.length; i += 2) { const x = P[i] * c - P[i + 1] * s, y = P[i] * s + P[i + 1] * c; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, x1, y0, y1]; };
     const b0 = box(0), rong = b => Math.max(b[1] - b[0], b[3] - b[2]); let best = [0, b0]; for (let i = 1; i < 45; i++) { const b = box(i * 2 * H.RAD); if (rong(b) < rong(best[1]) - .05) best = [i * 2, b]; } const g = (goc, b) => ({ goc, x: b[1] - b[0], y: b[3] - b[2], cx: (b[0] + b[1]) / 2, cy: (b[2] + b[3]) / 2 }); return { thang: g(0, b0), xoay: g(best[0], best[1]) }; }
 
-  // Số lần đổi nhựa: mỗi lớp có bao nhiêu màu
-  function doiNhua(v, d) { const lp = d.may.lop, L = new Map(); for (const p of v.parts) { const k = mon(d).ma(d, p.mau), P = p.m.pos; if (!L.has(k)) L.set(k, new Set()); const S = L.get(k), F = p.m.idx; for (let i = 0; i < F.length; i += 3) { const a = P[F[i] * 3 + 2], b = P[F[i + 1] * 3 + 2], c = P[F[i + 2] * 3 + 2], z0 = Math.floor((Math.min(a, b, c) + v.dz + 1e-3) / lp), z1 = Math.floor((Math.max(a, b, c) + v.dz - 1e-3) / lp); for (let z = z0; z <= z1; z++) S.add(z); } } const n = new Map(); for (const S of L.values()) for (const z of S) n.set(z, (n.get(z) || 0) + 1); let doi = 0, lopNhieu = 0; for (const q of n.values()) if (q > 1) { doi += q - 1; lopNhieu++; } return { doi, lopNhieu, mau: L.size, cuon: [...L.keys()] }; }
+  // Số lần đổi nhựa: đi từng lớp như phần mềm cắt lớp (cắt ở giữa lớp), màu đang nằm sẵn trong đầu phun thì in trước
+  function doiNhua(v, d) {
+    const lp = d.may.lop, l0 = Math.max(lp, d.may.dau < .3 ? .1 : .2), L = new Map(), tang = z => (z - l0 / 2 < lp / 2 + l0 / 2 ? (z - l0 / 2) / (l0 / 2 + lp / 2) : 1 + (z - l0 - lp / 2) / lp); // tầng nguyên k là giữa lớp thứ k
+    for (const p of v.parts) { const k = mon(d).ma(d, p.mau), P = p.m.pos; if (!L.has(k)) L.set(k, new Set()); const S = L.get(k), F = p.m.idx; for (let i = 0; i < F.length; i += 3) { const a = P[F[i] * 3 + 2], b = P[F[i + 1] * 3 + 2], c = P[F[i + 2] * 3 + 2], z0 = Math.ceil(tang(Math.min(a, b, c) + v.dz) - 1e-4), z1 = Math.ceil(tang(Math.max(a, b, c) + v.dz) - 1e-4); for (let z = Math.max(0, z0); z < z1; z++) S.add(z); } }
+    const n = new Map(); for (const [k, S] of L) for (const z of S) { if (!n.has(z)) n.set(z, new Set()); n.get(z).add(k); } const Z = [...n.keys()].sort((a, b) => a - b); let doi = 0, lopNhieu = 0, dang = null;
+    Z.forEach((z, i) => { const S = n.get(z), sau = n.get(Z[i + 1]); if (S.size > 1) lopNhieu++; if (dang === null) dang = [...S][0]; else if (!S.has(dang)) { doi++; dang = [...S].find(k => S.size < 2 || !(sau && sau.has(k))) || [...S][0]; } if (S.size > 1) { doi += S.size - 1; dang = [...S].find(k => k !== dang && sau && sau.has(k)) || [...S].find(k => k !== dang); } });
+    return { doi, lopNhieu, mau: L.size, cuon: [...L.keys()] };
+  }
 
   // Soi một vật: chỗ dốc, độ kín, cân nặng, cỡ. Kết quả hình học giữ lại, chỉ tính lại khi đổi máy hoặc nhựa.
   function soi(v, d) {
