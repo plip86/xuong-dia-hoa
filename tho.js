@@ -1,6 +1,6 @@
 // Thợ dựng hình chạy ở luồng phụ: dựng khối theo từng món, tính bóng, soi in, xếp bàn, xuất file, vẽ hình nhỏ cho bảng chọn.
 /* global Hinh, Canh, Van, Net, Noi, Mat, De, Hoa, Kiem, Mau, Treo, Moc, Con, Xuat, importScripts */
-if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=3e2b908f', 'canh.js?v=3e2b908f', 'van.js?v=3e2b908f', 'net.js?v=3e2b908f', 'noi.js?v=3e2b908f', 'mat.js?v=3e2b908f', 'de.js?v=3e2b908f', 'hoa.js?v=3e2b908f', 'kiem.js?v=3e2b908f', 'mau.js?v=3e2b908f', 'nai.js?v=3e2b908f', 'treo.js?v=3e2b908f', 'moc.js?v=3e2b908f', 'con.js?v=3e2b908f', 'xuat.js?v=3e2b908f');
+if (typeof Hoa === 'undefined' && typeof importScripts === 'function') importScripts('hinh.js?v=8cfed45e', 'canh.js?v=8cfed45e', 'van.js?v=8cfed45e', 'net.js?v=8cfed45e', 'noi.js?v=8cfed45e', 'mat.js?v=8cfed45e', 'de.js?v=8cfed45e', 'hoa.js?v=8cfed45e', 'kiem.js?v=8cfed45e', 'mau.js?v=8cfed45e', 'nai.js?v=8cfed45e', 'treo.js?v=8cfed45e', 'moc.js?v=8cfed45e', 'con.js?v=8cfed45e', 'xuat.js?v=8cfed45e');
 (function () {
   'use strict';
   const H = Hinh, NONE = H.NONE, I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], doi = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], nhan4 = (a, b) => { const o = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o.push(a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]); return o; };
