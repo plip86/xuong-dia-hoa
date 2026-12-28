@@ -167,17 +167,17 @@ var Net = (() => {
     const bad = lines.find(l => l.bad); if (bad) return { bad: bad.bad }; return { options: (lines.length < 2 ? [0] : [0, 60, 120, 180, 240]).map(lean => { const all = [];
     let floor = null; for (const S of lines) { const lo = Math.min(...S.flat().map(p => p[0] - p[2])), hi = Math.max(...S.flat().map(p => p[0] + p[2])), C = slide(S, -(lo + hi) / 2 + (floor ? lean : 0)); let y = 0; if (floor) { y = -1e9; for (const P of C) for (const [px, py, r] of curve(P, 5)) for (const [qx, qy, q] of floor) { const dx = Math.abs(px - qx), R = r + q + 26; if (dx < R) y = Math.max(y, qy - py + Math.sqrt(R * R - dx * dx)); } } const T = slide(C, 0, y); all.push(...T); floor = (floor || []).concat(T.flatMap(P => curve(P, 5))); } return all; }) };
   }
-  function brush(F, options, h, k, least = 0) { least = Math.min(least, .1); // nét to hơn mức này thì chữ bít hết, để nguyên cho bảng kiểm tra báo nét quá mảnh
+  function brush(F, options, h, k, least = 0, G = F) { least = Math.min(least, .1); // nét to hơn mức này thì chữ bít hết, để nguyên cho bảng kiểm tra báo nét quá mảnh
     // đặt các nhát bút lên mặt, chọn cách xếp cho cỡ to nhất mà không đè hoa văn
     let best = null; for (const W of options) {
       const c = [0, 1].map(i => { const l = Math.min(...W.flat().map(p => p[i] - p[2])), u = Math.max(...W.flat().map(p => p[i] + p[2])); return (l + u) / 2; }), U = W.map(P => curve(P.map(([x, y, r]) => [(x - c[0]) / 607, (c[1] - y) / 607, r / 607]), 40)), pts = [];
       for (const P of U) for (let i = 0; i < P.length; i += 12) { const [x, y, r] = P[i]; for (let a = 0; a < 6; a++) pts.push(x + r * Math.cos(a * TAU / 6), y + r * Math.sin(a * TAU / 6)); }
       const at = settle(F, pts, 1.15, best ? best.at.z : .3); if (!best || at.z > best.at.z) best = { U, at }; }
-    const { U, at } = best, z = at.z * k; F.thin = 2 * Math.max(least, U.reduce((m, P) => Math.min(m, P.slice(8, -8).reduce((q, p) => Math.min(q, p[2]), 9)), 9) * z); for (const P of U) tube(F, P.map(([x, y, r]) => [x * z + at.x, y * z + at.y, Math.max(least, r * z)]), h, { full: 27 / 607 * z });
+    const { U, at } = best, z = at.z * k; F.thin = 2 * Math.max(least, U.reduce((m, P) => Math.min(m, P.slice(8, -8).reduce((q, p) => Math.min(q, p[2]), 9)), 9) * z); G.thin = F.thin; for (const P of U) tube(G, P.map(([x, y, r]) => [x * z + at.x, y * z + at.y, Math.max(least, r * z)]), h, { full: 27 / 607 * z });
   }
   // nửa bề rộng của nét mảnh (điểm ảnh): lấy ở sống nét, bỏ phần nhỏ nhất vì là đầu nét nhọn
   function slim({ w, h, a }, inn) { const R = []; for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x, v = inn[i]; if (a[i] < 128 || v < 1) continue; if (v >= inn[i - 1] && v >= inn[i + 1] && v >= inn[i - w] && v >= inn[i + w]) R.push(v); } if (!R.length) return 1; R.sort((p, q) => p - q); return Math.sqrt(R[Math.floor(R.length * .15)]); }
-  function puff(F, mask, h) { // thổi phồng chữ như màng căng (giải phương trình màng), nên lưng chữ tròn đều, không gãy sống
+  function puff(F, mask, h, G0 = F) { // thổi phồng chữ như màng căng (giải phương trình màng), nên lưng chữ tròn đều, không gãy sống
     const { w, h: H, a } = mask, at = mask.fit ? settle(F, inks(mask)) : { z: 1, x: 0, y: 0 }, k = mask.k * at.z * (mask.scale || 1), inn = edt(w, H, i => a[i] < 128), out = edt(w, H, i => a[i] >= 128), d = new Float32Array(w * H); let area = 0, rim = 0; for (let i = 0; i < d.length; i++) { const on = a[i] >= 128; d[i] = (on ? Math.sqrt(inn[i]) - .5 : .5 - Math.sqrt(out[i])) * k; if (on) { area++; if (inn[i] <= 1) rim++; } } if (!area) return;
     const thick = 2 * area / rim * k * .92, grow = clamp((.056 - thick) / 2, 0, Math.min(.012, thick * .16)) + (mask.fat || 0) + Math.max(0, Math.min(.03, ((mask.least || 0) - 2 * (mask.rp || (mask.rp = slim(mask, inn))) * k) / 2)); F.thin = 2 * mask.rp * k + 2 * grow; // nét mảnh thì tự làm mập cho in được
     const W = w * k / 2, V = H * k / 2, S = (x, y) => { const u = clamp((x + W) / k, 0, w - 1.001), v = clamp((V - y) / k, 0, H - 1.001), i = u | 0, j = v | 0, p = u - i, q = v - j, o = j * w + i; return (d[o] * (1 - p) + d[o + 1] * p) * (1 - q) + (d[o + w] * (1 - p) + d[o + w + 1] * p) * q + grow; };
@@ -185,7 +185,7 @@ var Net = (() => {
     for (let t = 0; t < 420; t++) for (const o of on) if (((o + (o / nx | 0)) & 1) === (t & 1)) u[o] += 1.9 * ((u[o - 1] + u[o + 1] + u[o - nx] + u[o + nx] + 4) / 4 - u[o]);
     let top = 0; const g = new Float32Array(nx * ny); for (const o of on) { g[o] = Math.sqrt(Math.max(0, u[o])); } for (let r = 0; r < 2; r++) { const t = g.slice(); for (const o of on) g[o] = (4 * t[o] + 2 * (t[o - 1] + t[o + 1] + t[o - nx] + t[o + nx]) + t[o - nx - 1] + t[o - nx + 1] + t[o + nx - 1] + t[o + nx + 1]) / 16; } for (const o of on) if (g[o] > top) top = g[o];
     const G = (x, y) => { const U = clamp((x + W + m) / c, 0, nx - 1.001), T = clamp((V + m - y) / c, 0, ny - 1.001), i = U | 0, j = T | 0, p = U - i, r = T - j, o = j * nx + i; return ((g[o] * (1 - p) + g[o + 1] * p) * (1 - r) + (g[o + nx] * (1 - p) + g[o + nx + 1] * p) * r) / top; };
-    F.each(at.x - W - m, at.y - V - m, at.x + W + m, at.y + V + m, (x, y, q) => { x -= at.x; y -= at.y; const s = S(x, y); if (s < -.02) return; let z = 0; if (s > 0) { const e = 3 * c; if (s >= e) z = G(x, y); else { let p = S(x + c, y) - S(x - c, y), r = S(x, y + c) - S(x, y - c); const l = Math.hypot(p, r) || 1; z = G(x + p / l * (e - s), y + r / l * (e - s)) * Math.sqrt(s / e); } } F.put(q, s, s > 0 ? h * (.26 + .74 * Math.pow(z, .72)) : 0); });
+    G0.thin = F.thin; G0.each(at.x - W - m, at.y - V - m, at.x + W + m, at.y + V + m, (x, y, q) => { x -= at.x; y -= at.y; const s = S(x, y); if (s < -.02) return; let z = 0; if (s > 0) { const e = 3 * c; if (s >= e) z = G(x, y); else { let p = S(x + c, y) - S(x - c, y), r = S(x, y + c) - S(x, y - c); const l = Math.hypot(p, r) || 1; z = G(x + p / l * (e - s), y + r / l * (e - s)) * Math.sqrt(s / e); } } G0.put(q, s, s > 0 ? h * (.26 + .74 * Math.pow(z, .72)) : 0); });
   }
   // Chỉ chạy trong trang: viết chữ bằng phông lên canvas, cắt sát, trả về khuôn chữ vừa khung cho trước
   async function textMask(text, font, o = {}) {
@@ -205,7 +205,7 @@ var Net = (() => {
   const P1 = (x, y) => [(x - 645) / 607, (643 - y) / 607], tw = (l, b, F, h) => twig(F, l.map(p => P1(...p)), b.map(([x, y, fx, fy, r]) => [...P1(x, y), ...P1(fx, fy), r]), h);
   function medal(o) { // trả về trường phù điêu của mặt Phúc
     const F = new Field(o.n || 820), h = o.depth, g = h * .66, fl = (x, y, r, a, n) => flower(F, ...P1(x, y), r / 607, a, g, n);
-    rims(F, h * .52); keys(F, h * .4);
+    if (o.vien !== false) { rims(F, h * .52); keys(F, h * .4); }
     if (o.floral) {
       tw([[318, 418], [282, 462], [250, 512], [242, 570]], [[242, 578, 246, 545, .028], [213, 540, 258, 500, .026], [284, 508, 262, 492, .028], [246, 444, 296, 440, .026]], F, g); fl(358, 375, 84, 1.62);
       cloud(F, ...P1(492, 266), .36, .02, g);

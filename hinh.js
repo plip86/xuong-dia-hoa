@@ -46,13 +46,13 @@ var Hinh = (function () {
   // ---------- Khối kẹp giữa hai mặt cùng tham số: mặt trên T, mặt dưới B (mảng xyz theo ô lưới) ----------
   // S: mặt nạ có dấu, > 0 là giữ lại (null: giữ hết). same(i): hai mặt trùng nhau tại i thì dùng chung đỉnh.
   // Trả về { pos, nor, idx }; chỗ gấp cạnh được tách pháp tuyến để tô bóng cho đúng, tọa độ vẫn trùng khít nên khối kín.
-  function slab(tri, T, B, NT, NB, S, id) {
+  function slab(tri, T, B, NT, NB, S, id, mep) { // mep: độ cao mặt trên ngay tại mép cắt (nếu có), để mép nét không bị răng cưa
     const pos = [], nor = [], idx = [], top = new Map(), bot = new Map(), cut = new Map();
     const key = id || (i => i), put = (p, q) => { pos.push(p[0], p[1], p[2]); nor.push(q[0], q[1], q[2]); return pos.length / 3 - 1; };
     // mỗi "điểm" là một ô lưới hoặc một giao điểm trên cạnh; giữ vị trí hai mặt của nó
     const pts = [], node = new Map();
     const at = i => { i = key(i); let v = node.get(i); if (v === undefined) { v = pts.length; node.set(i, v); const o = i * 3; pts.push([T[o], T[o + 1], T[o + 2], B[o], B[o + 1], B[o + 2], NT[o], NT[o + 1], NT[o + 2], NB[o], NB[o + 1], NB[o + 2]]); } return v; };
-    const cross = (i, j) => { i = key(i); j = key(j); const a = Math.min(i, j), b = Math.max(i, j), K = a * 1048576 + b; let v = cut.get(K); if (v === undefined) { const t = clamp(S[a] / (S[a] - S[b]), .02, .98), p = [], u = a * 3, w = b * 3; for (const A of [T, B, NT, NB]) for (let q = 0; q < 3; q++) p.push(A[u + q] + (A[w + q] - A[u + q]) * t); v = pts.length; cut.set(K, v); pts.push(p); } return v; };
+    const cross = (i, j) => { i = key(i); j = key(j); const a = Math.min(i, j), b = Math.max(i, j), K = a * 1048576 + b; let v = cut.get(K); if (v === undefined) { const t = clamp(S[a] / (S[a] - S[b]), .02, .98), p = [], u = a * 3, w = b * 3; for (const A of [T, B, NT, NB]) for (let q = 0; q < 3; q++) p.push(A[u + q] + (A[w + q] - A[u + q]) * t); if (mep) p[2] = mep[a] + (mep[b] - mep[a]) * t; v = pts.length; cut.set(K, v); pts.push(p); } return v; };
     const F = [], add = (a, b, c) => { if (a !== b && b !== c && c !== a) F.push(a, b, c); };
     for (let q = 0; q < tri.length; q += 3) {
       const a = tri[q], b = tri[q + 1], c = tri[q + 2]; if (!S) { add(at(a), at(b), at(c)); continue; }

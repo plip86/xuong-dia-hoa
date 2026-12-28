@@ -31,10 +31,12 @@ var Noi = (function () {
   function khoi(F, base, sink, tol, o) {
     o = o || {}; const { n, k, g, E, S, Z } = F, N3 = n * n * 3, T = new Float32Array(N3), B = new Float32Array(N3), least = o.thap || .2;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = j * n + i, x = i * g - E, y = j * g - E, p = q * 3, live = S[q] > -2.2 * g, b = live ? base(x, y) : 0; T[p] = B[p] = x; T[p + 1] = B[p + 1] = y; T[p + 2] = o.tran !== undefined ? o.tran : b + Math.max(least, Z[q] || 0); B[p + 2] = live && o.day ? o.day(x, y) : b - sink; }
+    // nét lưng tròn: mép nét cao bằng một phần (o.mep) đỉnh nét quanh đó, đều đặn dọc theo nét
+    let mep = null; if (o.mep) { const r = Math.max(2, Math.round((o.tam || 1) / g)), A = new Float32Array(n * n), C = new Float32Array(n * n), loc = (I, J, b) => { for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = j * n + i; if (S[q] < -(r + 2) * g) continue; let m = 0; for (let k = -r; k <= r; k++) { const u = (b ? j : i) + k; if (u < 0 || u >= n) continue; const v = I[b ? u * n + i : j * n + u]; if (v > m) m = v; } J[q] = m; } }, V = new Float32Array(n * n); for (let q = 0; q < V.length; q++) V[q] = S[q] > 0 ? Z[q] : 0; loc(V, A, 0); loc(A, C, 1); mep = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = j * n + i; if (S[q] < -2.2 * g) continue; mep[q] = T[q * 3 + 2] - Math.max(least, Z[q] || 0) + Math.max(least, C[q] * o.mep); if (S[q] <= 0) T[q * 3 + 2] = mep[q]; } }
     // ô ngay ngoài mép lấy độ cao của ô trong gần nhất, để mép nét đứng thẳng chứ không tụt xuống
-    if (o.tran === undefined) for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const q = j * n + i; if (S[q] > 0 || S[q] < -1.6 * g) continue; let z = -1e9; for (const e of [-1, 1, -n, n, -n - 1, -n + 1, n - 1, n + 1]) if (S[q + e] > 0 && T[(q + e) * 3 + 2] > z) z = T[(q + e) * 3 + 2]; if (z > -1e8) T[q * 3 + 2] = z; }
+    else if (o.tran === undefined) for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const q = j * n + i; if (S[q] > 0 || S[q] < -1.6 * g) continue; let z = -1e9; for (const e of [-1, 1, -n, n, -n - 1, -n + 1, n - 1, n + 1]) if (S[q + e] > 0 && T[(q + e) * 3 + 2] > z) z = T[(q + e) * 3 + 2]; if (z > -1e8) T[q * 3 + 2] = z; }
     const tri = H.adapt(k, (a, b, m) => { const u = S[a] > 0, v = S[b] > 0, w = S[m] > 0; if (u !== v || v !== w) return 9; if (!w) return 0; return Math.max(Math.abs(T[m * 3 + 2] - (T[a * 3 + 2] + T[b * 3 + 2]) / 2), Math.abs(B[m * 3 + 2] - (B[a * 3 + 2] + B[b * 3 + 2]) / 2)); }, tol);
-    return H.slab(tri, T, B, H.normals(T, n, 1), H.normals(B, n, -1), S);
+    return H.slab(tri, T, B, H.normals(T, n, 1), H.normals(B, n, -1), S, null, mep);
   }
 
   // ---------- Hình bao ----------

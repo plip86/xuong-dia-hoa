@@ -93,8 +93,8 @@ var Mat = (function () {
     if (cat.length) { const de = Math.max(...cat.map(c => c.t.cao)); let F = podR ? B.nen('guong') : null, top = podH; if (!podR) { F = B.nen(nen ? 'guong' : 'long'); const r = rf * .985; if (!nen) F.hinh(r, HINH.tron(r), s => de * (s < .7 ? Math.sqrt(Math.max(.1, 1 - Math.pow(1 - s / .7, 2))) : 1)); top = Math.max(nen, de); } for (const c of cat) { const G = c.F; F.khoet((x, y) => Math.abs(x) > G.E - G.g || Math.abs(y) > G.E - G.g ? 9 : -G.at(G.S, x, y)); if (c.t.cach === 'kham') add(G, c.mau, c.ten, (x, y) => base(x, y) + top, 0, { day: (x, y) => base(x, y) - .3, thap: 0, tran: base(0, 0) + top }); } info.khac = top; }
     if (cx.chiNen) return { nen: [...B.m.values()].map(b => b.F) }; // chỉ cần nền để vẽ hình nhỏ
     const TEN = { guong: 'guong hoa', nhuy: 'nhuy', phan: 'dau nhuy', hat: 'hat', hoavan: 'hoa van', trienvien: 'trien vien', long: 'mat long' };
-    for (const { mau, tang, F } of B.m.values()) { const onPod = mau === 'hoavan' ? nen : 0; add(F, mau, TEN[mau], (x, y) => base(x, y) + onPod, onPod + .45); }
-    for (const c of tren) { const top = (x, y) => base(x, y) + (podR ? (Math.hypot(x, y) < podR + 2 ? podH : podH * smooth(podR + 7, podR + 2, Math.hypot(x, y))) : nen); add(c.F, c.mau, c.ten, top, .3, { day: (x, y) => (podR && Math.hypot(x, y) > podR - 1.4 ? base(x, y) - .45 : top(x, y) - .3) }); }
+    for (const { mau, tang, F } of B.m.values()) { const onPod = mau === 'hoavan' ? nen : 0; add(F, mau, TEN[mau], (x, y) => base(x, y) + onPod, onPod + .45, { mep: /^(nhuy|phan|hat)$/.test(mau) ? .34 : 0, tam: .8 }); }
+    for (const c of tren) { const top = (x, y) => base(x, y) + (podR ? (Math.hypot(x, y) < podR + 2 ? podH : podH * smooth(podR + 7, podR + 2, Math.hypot(x, y))) : nen); add(c.F, c.mau, c.ten, top, .3, { mep: c.t.lung === 'tron' ? .34 : c.t.lung === 'vat' ? .45 : 0, day: (x, y) => (podR && Math.hypot(x, y) > podR - 1.4 ? base(x, y) - .45 : top(x, y) - .3) }); }
     info.note = note; info.podR = podR; info.podH = podH; return { parts: out, info };
   }
   return { build, chuGiua, chuVong, dau, nhuy };
