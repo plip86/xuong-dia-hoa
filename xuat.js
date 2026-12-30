@@ -9,12 +9,12 @@ var Xuat = (function () {
   // Thứ tự nạp: khối nhỏ nằm trên đứng sau, để chỗ chồng nhau lấy màu của khối nằm trên
   const HANG = { than: 0, sang: 12, toi: 15, de: 0, devien: 1, cot: 2, canh: 3, long: 5, guong: 6, nhuy: 7, phan: 8, hat: 9, hoavan: 10, trienvien: 11, chu: 12, trien: 13, nen: 0, khuyen: 1, vien: 6, nhan: 14 }, hang = k => HANG[k.replace(/\d+b?$/, '')] || 0;
   const TEN = { than: 'than', sang: 'chu va mat', toi: 'mat mui', de: 'de hoa', devien: 'hoa van de', cot: 'long dia', long: 'mat long', guong: 'guong hoa', nhuy: 'nhuy', phan: 'dau nhuy', hat: 'hat', hoavan: 'hoa van', trienvien: 'trien vien', chu: 'chu', trien: 'dau trien', nen: 'nen', khuyen: 'khuyen', vien: 'vien', nhan: 'nhan' };
-  const ten = k => { const m = /^canh(\d+)(b?)$/.exec(k); return m ? `canh vong ${+m[1] + 1}${m[2] ? ' mau 2' : ''}` : TEN[k.replace(/\d+$/, '')] + (/\d+$/.test(k) ? ' ' + (+/\d+$/.exec(k)[0] + 1) : ''); };
+  const ten = k => { const m = /^canh(\d+)(b?)$/.exec(k); return m ? `canh vong ${+m[1] + 1}${m[2] ? ' mau 2' : ''}` : (TEN[k.replace(/\d+$/, '')] || k.replace(/\d+$/, '')) + (/\d+$/.test(k) ? ' ' + (+/\d+$/.exec(k)[0] + 1) : ''); };
 
   // Gộp các khối của một vật thành từng nhóm: theo màu nhựa, theo bộ phận, hoặc gộp hết. Đáy vật về đúng mặt bàn.
   function nhom(v, mau, kieu) {
     const G = new Map(); for (const p of v.parts) { const hex = mau(p.mau), k = kieu === 'mau' ? hex : kieu === 'bo' ? p.mau : 'het'; if (!G.has(k)) G.set(k, { hex, keys: new Set(), h: 0, ms: [] }); const g = G.get(k); g.keys.add(p.mau); g.h = Math.max(g.h, hang(p.mau)); for (const a of p.at) g.ms.push(H.turn(p.m, a, v.dz)); }
-    const L = [...G.values()].sort((a, b) => a.h - b.h); L.forEach((g, i) => { const n = [...g.keys].sort((a, b) => hang(a) - hang(b)).map(ten); g.ten = kieu === 'het' ? khong(v.ten) : n.slice(0, 3).join(' va ') + (n.length > 3 ? ' va khac' : ''); g.m = H.join(g.ms); g.ms = null; g.so = i + 1; }); return L;
+    const L = [...G.values()].sort((a, b) => a.h - b.h); L.forEach((g, i) => { const n = [...new Set([...g.keys].sort((a, b) => hang(a) - hang(b)).map(k => v.tenVai && v.tenVai[k] ? khong(v.tenVai[k]).toLowerCase() : ten(k)))]; g.ten = kieu === 'het' ? khong(v.ten) : n.slice(0, 3).join(' va ') + (n.length > 3 ? ' va khac' : ''); g.m = H.join(g.ms); g.ms = null; g.so = i + 1; }); return L;
   }
 
   function stl(ms, title) { // nhị phân
