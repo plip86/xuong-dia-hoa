@@ -7,7 +7,7 @@ var Canh = (function () {
   function spine(o) {
     const M = 160, want = [o.r1, o.z1]; let r1 = o.r1, z1 = o.z1, out = null;
     for (let pass = 0; pass < (o.uon ? 5 : 1); pass++) {
-      const d = Math.hypot(r1 - o.r0, z1 - o.z0), h = o.phinh * d, a = o.a0 * RAD, b = o.a1 * RAD, X = [o.r0, o.r0 + h * Math.cos(a), r1 - h * Math.cos(b), r1], Z = [o.z0, o.z0 + h * Math.sin(a), z1 - h * Math.sin(b), z1], P = [];
+      const d = Math.hypot(r1 - o.r0, z1 - o.z0), h = o.phinh * d, a = o.a0 * RAD, b = o.a1 * RAD, X = [o.r0, o.r0 + h * Math.cos(a), r1 - h * Math.cos(b), r1], Z = [o.z0, Math.max(o.z0, o.z0 + h * Math.sin(a)), Math.max(o.z0, z1 - h * Math.sin(b)), z1], P = []; /* sống cánh không bao giờ võng xuống thấp hơn gốc, không thì lún vào tấm đáy */
       for (let i = 0; i <= M * 2; i++) { const t = i / (M * 2), q = 1 - t, A = q * q * q, B = 3 * q * q * t, C = 3 * q * t * t, D = t * t * t; P.push([A * X[0] + B * X[1] + C * X[2] + D * X[3], A * Z[0] + B * Z[1] + C * Z[2] + D * Z[3]]); }
       const len = [0]; for (let i = 1; i < P.length; i++) len.push(len[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const L = len[len.length - 1], th = [];
       let j = 0; const Q = []; for (let i = 0; i <= M; i++) { const s = L * i / M; while (j < len.length - 2 && len[j + 1] < s) j++; const t = clamp((s - len[j]) / (len[j + 1] - len[j] || 1), 0, 1); Q.push([mix(P[j][0], P[j + 1][0], t), mix(P[j][1], P[j + 1][1], t)]); }
@@ -39,12 +39,12 @@ var Canh = (function () {
   function placer(c) {
     const S = c.spine, L = S.L, k0 = c.khum * RAD / c.half, tw = c.xoan * RAD, q = [0, 0, 0], wrap = c.om === undefined ? 1 : c.om;
     return (x, y, s, out) => {
-      along(S, x, q); const t = x / L, th = q[2], sn = Math.sin(th), cs = Math.cos(th), as = Math.min(1, Math.abs(s)), k = k0 * smooth(-.25, .45, t) + wrap * Math.max(0, sn) / Math.max(8, q[0]);
+      along(S, x, q); const t = x / L, tu = c.tu ? c.tu(x) : 1, th = q[2], sn = Math.sin(th), cs = Math.cos(th), as = Math.min(1, Math.abs(s)), k = k0 * smooth(-.25, .45, t) + wrap * Math.max(0, sn) / Math.max(8, q[0]);
       let lat, up; if (Math.abs(k) < 1e-6) { lat = y; up = 0; } else { lat = Math.sin(k * y) / k; up = (1 - Math.cos(k * y)) / k; }
       const a4 = as * as * as * as; if (c.mep) up -= c.mep / 100 * c.half * .42 * a4 * smooth(.08, .55, t);
-      if (c.gon) up += c.gon * Math.pow(as, 2.4) * Math.sin(TAU * c.gonSo * t + c.pha + (s < 0 ? 1.7 : 0)) * smooth(.12, .5, t);
+      if (c.gon) up += c.gon * tu * Math.pow(as, 2.4) * Math.sin(TAU * c.gonSo * t + c.pha + (s < 0 ? 1.7 : 0)) * smooth(.12, .5, t);
       if (c.ranh) up -= c.ranh * Math.exp(-Math.pow(s / .2, 2)) * smooth(.04, .3, t) * (1 - smooth(.72, .98, t));
-      if (tw) { const w = tw * smooth(0, .45, t), cw = Math.cos(w), sw = Math.sin(w), l = lat; lat = l * cw - up * sw; up = l * sw + up * cw; }
+      if (tw) { const w = tw * tu * smooth(0, .45, t), cw = Math.cos(w), sw = Math.sin(w), l = lat; lat = l * cw - up * sw; up = l * sw + up * cw; }
       out[0] = q[0] - sn * up; out[1] = lat; out[2] = q[1] + cs * up; return out;
     };
   }
@@ -53,11 +53,12 @@ var Canh = (function () {
   function grid(c, k, rel) {
     const n = (1 << k) + 1, O = outline(c, c.spine.L, c.half, n, c.tip), M = new Float32Array(n * n * 3), D = new Float32Array(n * n), FX = new Float32Array(n * n), FY = new Float32Array(n * n), place = placer(c), out = [0, 0, 0];
     const sig = 2.2 * c.lomRong / 100 * c.half * .5 + .01;
-    // c.noi(x): phần nối thêm ra ngoài mép ở chân cánh, để hai cánh kề nhau dính liền; hoa văn vẫn tính theo mép cũ (D0)
-    const D0 = c.noi ? new Float32Array(n * n) : null, W1 = O.W.slice(), C1 = O.C.slice(); if (c.noi) { for (let j = 0; j < n; j++) W1[j] += c.noi(O.X[j]); for (let j = 0; j < n; j++) { const a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1), dx = O.X[b] - O.X[a]; C1[j] = Math.abs(dx) / (Math.hypot(dx, W1[b] - W1[a]) || 1); } }
+    // c.noi(x), c.kin(x): đường giáp với cánh bên (xem Day.giapCanh). noi dương là nối rộng thêm, âm là cắt bớt; mép giáp thì để đứng, mép tự do thì bo tròn.
+    // D0: khoảng cách tới mép nhìn thấy được, dùng cho hoa văn và viền; ra ngoài mép cũ thì âm.
+    const D0 = c.noi ? new Float32Array(n * n) : null, W1 = O.W.slice(), C1 = O.C.slice(); if (c.noi) { for (let j = 0; j < n; j++) W1[j] = Math.max(0, W1[j] + (j === n - 1 ? 0 : c.noi(O.X[j]))); for (let j = 0; j < n; j++) { const a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1), dx = O.X[b] - O.X[a]; C1[j] = Math.abs(dx) / (Math.hypot(dx, W1[b] - W1[a]) || 1); } }
     const cach = (w, cb, s) => { const q = s * s * cb * cb; return w * cb * (1 - s * s) / (1 + Math.sqrt(Math.max(0, 1 - cb * cb + q))); };
-    for (let j = 0; j < n; j++) { const w = W1[j], w0 = O.W[j], x0 = O.X[j], fade = c.lom ? smooth(.45, 1, x0 / c.spine.L) : 0;
-      for (let i = 0; i < n; i++) { const g = 1 - 2 * i / (n - 1), s = .55 * g + .45 * Math.sin(g * Math.PI / 2), y = s * w, x = c.lom ? x0 - c.lom * fade * Math.exp(-(y * y) / (sig * sig)) : x0, o = j * n + i, s0 = c.noi ? clamp(w0 > 1e-6 ? y / w0 : 0, -1, 1) : s; place(x, y, s0, out); M[o * 3] = out[0]; M[o * 3 + 1] = out[1]; M[o * 3 + 2] = out[2]; D[o] = i === 0 || i === n - 1 ? 0 : cach(w, C1[j], s); if (D0) D0[o] = Math.abs(y) >= w0 ? w0 - Math.abs(y) : cach(w0, O.C[j], s0); FX[o] = x; FY[o] = y; } }
+    for (let j = 0; j < n; j++) { const w = W1[j], w0 = O.W[j], x0 = O.X[j], kin = c.kin && j < n - 1 ? c.kin(x0) * 9 : 0, fade = c.lom ? smooth(.45, 1, x0 / c.spine.L) : 0;
+      for (let i = 0; i < n; i++) { const g = 1 - 2 * i / (n - 1), s = .55 * g + .45 * Math.sin(g * Math.PI / 2), y = s * w, x = c.lom ? x0 - c.lom * fade * Math.exp(-(y * y) / (sig * sig)) : x0, o = j * n + i, s0 = c.noi ? clamp(w0 > 1e-6 ? y / w0 : 0, -1, 1) : s, d1 = i === 0 || i === n - 1 ? 0 : cach(w, C1[j], s); place(x, y, s0, out); M[o * 3] = out[0]; M[o * 3 + 1] = out[1]; M[o * 3 + 2] = out[2]; D[o] = d1 + kin; if (D0) D0[o] = Math.abs(y) >= w0 ? w0 - Math.abs(y) : w < w0 ? d1 : cach(w0, O.C[j], s0); FX[o] = x; FY[o] = y; } }
     const N = H.normals(M, n, 1), T = new Float32Array(M.length), B = new Float32Array(M.length), L = c.spine.L, p = { x: 0, y: 0, s: 0, t: 0, d: 0, w: 0 };
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const o = j * n + i, q = o * 3, t = FX[o] / L, th = mix(c.day0, c.day1, smooth(0, .8, t)), d = D[o], e = d >= th / 2 ? 1 : Math.sqrt(Math.max(0, 1 - Math.pow(1 - d / (th / 2), 2))); let a = 0, b = 0;
       if (rel && d > 0 && (!D0 || D0[o] > 0)) { p.x = FX[o]; p.y = FY[o]; p.t = t; p.d = D0 ? D0[o] : d; p.w = O.W[j]; p.s = p.w > 1e-6 ? p.y / p.w : 0; const r = rel(p); a = r[0]; b = r[1]; }

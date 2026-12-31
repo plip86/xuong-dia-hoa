@@ -35,7 +35,7 @@
   let luot = 0; function nghich() { const so = ++luot, t0 = performance.now(), dat = t => { const k = XM.khung, q = XM.kq; if (!k || !q || !q.tin.khung || !k.canh) return; const M = Con.tuThe(q.tin.khung, q.tin.dung, t); for (const x of k.canh.L) if (M[x.vat]) x.M = M[x.vat]; k.bongHong = true; k.veLai(); }; const buoc = () => { if (so !== luot) return; if (XM.man !== 've' || XM.mon.id !== 'con' || XM.goc !== 'nghich') { if (XM.mon && XM.mon.id === 'con') dat(-1); return; } dat(((performance.now() - t0) / 2600) % 1); requestAnimationFrame(buoc); }; buoc(); }
   const phan = n => ({ khoa: n, nhom: n, f: p => p.nhom === n }), het = () => true;
   XM.dangKy({
-    id: 'con', ten: 'Thú có khớp', chuan: Con.chuan, datTen: Con.datTen, tenGoc: Con.tenGoc, macDinh: () => Con.lay(Con.BO[0].id), nap: x => { d = x; }, soCuon: Con.soCuon, bang, chonCua: () => null,
+    id: 'con', ten: 'Thú có khớp', chuan: Con.chuan, datTen: Con.datTen, tenGoc: Con.tenGoc, lay: Con.lay, macDinh: () => Con.lay(Con.BO[0].id), nap: x => { d = x; }, soCuon: Con.soCuon, bang, chonCua: () => null,
     muc: { mau: { ten: 'Chọn con', nhom: het, nhin: [0, 1.5], anh: anh1(Con.BO[0].con) }, rap: { ten: 'Tự ráp', nhom: het, nhin: [0, 1.5], anh: anh1(Con.DSBO.dau[0]) || anh1(Con.BO[1].con) }, nhua: { ten: 'Màu, cỡ', nhom: het, nhin: [.5, .8], anh: anh1(Con.BO[0].con) } },
     goc: [['truoc', 'Mặt trước'], ['nghieng', 'Nhìn nghiêng'], ['nghich', 'Nghịch thử']], huong: { truoc: { y: 0, p: 1.36 }, nghieng: { y: .55, p: .74 }, nghich: { y: .1, p: 1.2, k: 1.14 } }, canh: () => 'truoc',
     goi: () => d,

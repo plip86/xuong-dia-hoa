@@ -61,7 +61,7 @@ var Hinh = (function () {
     }
     const one = v => { const p = pts[v]; return Math.abs(p[0] - p[3]) + Math.abs(p[1] - p[4]) + Math.abs(p[2] - p[5]) < 1e-5; };
     const tv = v => { let i = top.get(v); if (i === undefined) { const p = pts[v]; i = put(p, [p[6], p[7], p[8]]); top.set(v, i); } return i; };
-    const bv = v => { let i = bot.get(v); if (i === undefined) { const p = pts[v]; i = put([p[3], p[4], p[5]], [p[9], p[10], p[11]]); bot.set(v, i); } return i; };
+    const bv = v => { let i = bot.get(v); if (i === undefined) { const p = pts[v]; i = put(one(v) ? p : [p[3], p[4], p[5]], [p[9], p[10], p[11]]); bot.set(v, i); } return i; };
     const E = new Map(); const ek = (a, b) => a * 4194304 + b;
     for (let q = 0; q < F.length; q += 3) { const a = F[q], b = F[q + 1], c = F[q + 2]; idx.push(tv(a), tv(b), tv(c)); idx.push(bv(a), bv(c), bv(b)); E.set(ek(a, b), 1); E.set(ek(b, c), 1); E.set(ek(c, a), 1); }
     for (const e of E.keys()) { const b = e % 4194304, a = (e - b) / 4194304; if (E.has(ek(b, a))) continue; const p = pts[a], q = pts[b], oa = one(a), ob = one(b); if (oa && ob) continue; // vách nối hai mặt

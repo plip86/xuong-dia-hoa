@@ -19,7 +19,7 @@
   };
   const phanCua = p => ({ de: 'con', sung: 'con', xu: 'deo', vang: 'nui', hat: 'nui', be: 'be', chu: 'be' })[p.mau] || 'con', chonCua = k => ({ con: 1, deo: 1, nui: 1, be: 1 })[k] ? { khoa: k, nhom: k, f: p => phanCua(p) === k } : null;
   XM.dangKy({
-    id: 'duong', ten: 'Dê vàng', chuan: Q.chuan, datTen: Q.datTen, tenGoc: Q.tenGoc, macDinh: () => Q.lay('de-gac-chum'), nap: x => { d = x; }, soCuon: Tet.soCuon, bang, chonCua, nen: ['#241d19', '#6d5644'], kim: x => d && d.bong !== false ? Tet.kim(x) : 0, khoa: x => Object.keys(x.gan).map(k => Tet.soCuon(x, k)).join(),
+    id: 'duong', ten: 'Dê vàng', chuan: Q.chuan, datTen: Q.datTen, tenGoc: Q.tenGoc, lay: Q.lay, macDinh: () => Q.lay('de-gac-chum'), nap: x => { d = x; }, soCuon: Tet.soCuon, bang, chonCua, nen: ['#241d19', '#6d5644'], kim: x => d && d.bong !== false ? Tet.kim(x) : 0, khoa: x => Object.keys(x.gan).map(k => Tet.soCuon(x, k)).join(),
     muc: { mau: { ten: 'Mẫu', anh: anh('de-gac-chum') }, con: { ten: 'Con dê', anh: anh('muc-con') }, deo: { ten: 'Đồ đeo', anh: anh('muc-deo') }, nui: { ten: 'Núi vàng', anh: anh('muc-nui') }, be: { ten: 'Bệ, chữ', anh: anh('muc-be') }, co: { ten: 'Cỡ, màu', anh: anh('muc-co') } },
     goc: [['truoc', 'Mặt trước'], ['cheo', 'Chéo'], ['sau', 'Phía sau']], huong: { truoc: { y: -.1, p: .16 }, cheo: { y: .62, p: .24 }, sau: { y: 2.9, p: .2 } }, canh: () => 'truoc',
     goi: gan => Tet.goiChu(d, gan),

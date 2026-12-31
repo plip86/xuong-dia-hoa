@@ -34,7 +34,7 @@
   const nhieuSo = () => d.sau.phong === 'tay' && (d.sau.noi.match(/\d/g) || []).length > 2, chuSau = () => nhieuSo() ? Object.assign({}, d.sau, { phong: 'Be Vietnam Pro', dam: true }) : d.sau;
   const phan = n => ({ khoa: n, nhom: n, f: p => p.nhom === n || n === 'nen' && p.nhom === 'sau' }), goi1 = f => p => p.nhom === f, chonCua = k => ({ chu: phan('chu'), hoavan: phan('hoavan'), vien: phan('vien'), nen: phan('nen'), sau: { khoa: 'sau', nhom: 'sau', f: p => p.nhom === 'sau' } })[k] || null;
   XM.dangKy({
-    id: 'moc', ten: 'Móc khóa', chuan: Moc.chuan, datTen: Moc.datTen, tenGoc: Moc.tenGoc, macDinh: () => Moc.lay('moc-phuc'), nap: x => { d = x; }, soCuon: Moc.soCuon, bang, chonCua,
+    id: 'moc', ten: 'Móc khóa', chuan: Moc.chuan, datTen: Moc.datTen, tenGoc: Moc.tenGoc, lay: Moc.lay, macDinh: () => Moc.lay('moc-phuc'), nap: x => { d = x; }, soCuon: Moc.soCuon, bang, chonCua,
     muc: { mau: { ten: 'Mẫu', nhom: () => true, nhin: [0, 1.5], anh: anh1('moc-phuc') }, chu: { ten: 'Chữ', nhom: goi1('chu'), nhin: [0, 1.25] }, hoavan: { ten: 'Hoa văn', nhom: goi1('hoavan'), nhin: [0, 1.25] }, vien: { ten: 'Viền', nhom: goi1('vien'), nhin: [0, 1.25] }, nen: { ten: 'Nền', nhom: p => p.nhom === 'nen' || p.nhom === 'sau', nhin: [.3, .95] }, sau: { ten: 'Mặt sau', nhom: goi1('sau'), nhin: [Math.PI, -1.2] } },
     goc: [['truoc', 'Mặt trước'], ['sau', 'Mặt sau'], ['treo', 'Treo thử']], huong: { truoc: { y: .32, p: 1.02 }, sau: { y: .3, p: 1 }, treo: { y: .55, p: .2 } }, canh: k => k,
     goi: gan => Object.assign({}, d, { chu: gan(d.chu), sau: d.sau.bat ? gan(chuSau()) : d.sau, themChu: Moc.chuKhac(d).map(noi => Object.assign({}, gan(Object.assign({}, d.chu, { noi, bat: true })), { goc: noi })) }),

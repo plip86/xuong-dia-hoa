@@ -35,7 +35,7 @@
   };
   const phan = n => ({ khoa: n, nhom: n, f: p => p.nhom === n || n === 'nen' && p.nhom === 'khuyen' }), chonCua = k => ({ chu: phan('chu'), hoavan: phan('hoavan'), vien: phan('vien'), nen: phan('nen'), nhan: phan('nhan') })[k] || null, goi1 = f => p => p.nhom === f;
   XM.dangKy({
-    id: 'treo', ten: 'Mặt treo chuối', chuan: Treo.chuan, datTen: Treo.datTen, tenGoc: Treo.tenGoc, macDinh: () => Treo.lay('mat-phuc'), nap: x => { d = x; }, soCuon: Treo.soCuon, bang, chonCua,
+    id: 'treo', ten: 'Mặt treo chuối', chuan: Treo.chuan, datTen: Treo.datTen, tenGoc: Treo.tenGoc, lay: Treo.lay, macDinh: () => Treo.lay('mat-phuc'), nap: x => { d = x; }, soCuon: Treo.soCuon, bang, chonCua,
     muc: { mau: { ten: 'Mẫu', nhom: p => p.nhom !== 'nhan', nhin: [0, 1.5], anh: ANH_MAU['mat-phuc'] }, chu: { ten: 'Chữ', nhom: goi1('chu'), nhin: [0, 1.25] }, hoavan: { ten: 'Hoa văn', nhom: goi1('hoavan'), nhin: [0, 1.25] }, vien: { ten: 'Viền', nhom: goi1('vien'), nhin: [0, 1.25] }, nen: { ten: 'Nền', nhom: p => p.nhom === 'nen' || p.nhom === 'khuyen', nhin: [.3, .95] }, nhan: { ten: 'Nhẫn', nhom: goi1('nhan'), nhin: [.5, .75] } },
     goc: [['truoc', 'Mặt trước'], ['sau', 'Mặt sau'], ['nai', 'Thử trên nải']], get huong() { return { truoc: { y: .32, p: 1.02 }, sau: { y: .42, p: .82 }, nai: nai ? { y: .42, p: .42 } : { y: .5, p: .34 } }; }, canh: k => k === 'nai' ? nai ? 'nai' : 'rap' : k,
     goi: gan => Object.assign({}, d, { chu: gan(d.chu) }),
