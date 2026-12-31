@@ -18,12 +18,12 @@ var Kiem = (function () {
     return { w, h, ox, oy, c, off, seg: Float32Array.from(seg), bad, lo: b.lo, hi: b.hi };
   }
 
-  // o: { lop, line, goc: dốc an toàn, nap: % ruột, vach: số vách, dac: tỉ trọng, bed }
+  // o: { lop, line, goc: dốc an toàn, nap: % ruột, vach: số vách, dac: tỉ trọng, bed, bo: bỏ qua mặt úp thấp hơn mức này }
   function soi(K, o) {
     const { w, h, c, off, seg } = K, N = w * h, lp = o.lop, area = c * c, D = 1.2, R = 6, rc = Math.ceil(R / c), ring = []; for (let y = -rc; y <= rc; y++) for (let x = -rc; x <= rc; x++) { const d = Math.hypot(x, y) * c; if (d <= R) ring.push([y * w + x, d]); } ring.sort((p, q) => p[1] - q[1]);
     let vol = 0, foot = 0, top = 0; const has = (i, z) => { for (let k = off[i]; k < off[i + 1]; k++) if (seg[k * 2] <= z && seg[k * 2 + 1] >= z) return true; return false; };
     const flag = [], deg = new Float32Array(N).fill(99), zat = new Float32Array(N);
-    for (let i = 0; i < N; i++) for (let k = off[i]; k < off[i + 1]; k++) { const a = seg[k * 2], b = seg[k * 2 + 1]; vol += b - a; if (b > top) top = b; if (a < lp * .7) { foot++; continue; } const y = (i / w) | 0, x = i % w; if (x < rc || y < rc || x >= w - rc || y >= h - rc) continue; if (a < lp * 2.6) continue; // mấy lớp đầu sát bàn in: không đáng kể
+    for (let i = 0; i < N; i++) for (let k = off[i]; k < off[i + 1]; k++) { const a = seg[k * 2], b = seg[k * 2 + 1]; vol += b - a; if (b > top) top = b; if (a < lp * .7) { foot++; continue; } const y = (i / w) | 0, x = i % w; if (x < rc || y < rc || x >= w - rc || y >= h - rc) continue; if (a < lp * 2.6 || a < (o.bo || 0)) continue; // mấy lớp đầu sát bàn in, trần nét khắc dưới đáy: không đáng kể
       const dz = Math.min(D, a - lp * .5), z = a - dz; let near = 99; for (const [s, d] of ring) if (has(i + s, z)) { near = d; break; } const g = near > 98 ? 0 : Math.atan2(dz, Math.max(0, near - c * .75)) * 180 / Math.PI; if (g < deg[i]) { deg[i] = g; zat[i] = a; } if (g < 38) flag.push(i, a, g); }
     // gom ô xấu thành mảng, bỏ hạt bụi
     const seen = new Uint8Array(N), spots = []; const isBad = i => deg[i] < 30; for (let i = 0; i < N; i++) { if (!isBad(i) || seen[i]) continue; const st = [i], C = []; seen[i] = 1; while (st.length) { const j = st.pop(); C.push(j); for (const s of [1, -1, w, -w, w + 1, w - 1, 1 - w, -w - 1]) { const q = j + s; if (q >= 0 && q < N && !seen[q] && isBad(q)) { seen[q] = 1; st.push(q); } } } if (C.length * area < 2.2) continue; let float = 0, z = 0, x = 0, y = 0; for (const j of C) { if (deg[j] < 1) float++; z += zat[j]; x += j % w; y += (j / w) | 0; } spots.push({ mm2: C.length * area, lo: float * area, z: z / C.length, x: K.ox + x / C.length * c, y: K.oy + y / C.length * c, cells: C }); }
