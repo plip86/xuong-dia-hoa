@@ -53,13 +53,16 @@ var Canh = (function () {
   function grid(c, k, rel) {
     const n = (1 << k) + 1, O = outline(c, c.spine.L, c.half, n, c.tip), M = new Float32Array(n * n * 3), D = new Float32Array(n * n), FX = new Float32Array(n * n), FY = new Float32Array(n * n), place = placer(c), out = [0, 0, 0];
     const sig = 2.2 * c.lomRong / 100 * c.half * .5 + .01;
-    for (let j = 0; j < n; j++) { const w = O.W[j], cb = O.C[j], x0 = O.X[j], fade = c.lom ? smooth(.45, 1, x0 / c.spine.L) : 0;
-      for (let i = 0; i < n; i++) { const g = 1 - 2 * i / (n - 1), s = .55 * g + .45 * Math.sin(g * Math.PI / 2), y = s * w, x = c.lom ? x0 - c.lom * fade * Math.exp(-(y * y) / (sig * sig)) : x0, o = j * n + i; place(x, y, s, out); M[o * 3] = out[0]; M[o * 3 + 1] = out[1]; M[o * 3 + 2] = out[2]; const q = s * s * cb * cb; D[o] = i === 0 || i === n - 1 ? 0 : w * cb * (1 - s * s) / (1 + Math.sqrt(Math.max(0, 1 - cb * cb + q))); FX[o] = x; FY[o] = y; } }
+    // c.noi(x): phần nối thêm ra ngoài mép ở chân cánh, để hai cánh kề nhau dính liền; hoa văn vẫn tính theo mép cũ (D0)
+    const D0 = c.noi ? new Float32Array(n * n) : null, W1 = O.W.slice(), C1 = O.C.slice(); if (c.noi) { for (let j = 0; j < n; j++) W1[j] += c.noi(O.X[j]); for (let j = 0; j < n; j++) { const a = Math.max(0, j - 1), b = Math.min(n - 1, j + 1), dx = O.X[b] - O.X[a]; C1[j] = Math.abs(dx) / (Math.hypot(dx, W1[b] - W1[a]) || 1); } }
+    const cach = (w, cb, s) => { const q = s * s * cb * cb; return w * cb * (1 - s * s) / (1 + Math.sqrt(Math.max(0, 1 - cb * cb + q))); };
+    for (let j = 0; j < n; j++) { const w = W1[j], w0 = O.W[j], x0 = O.X[j], fade = c.lom ? smooth(.45, 1, x0 / c.spine.L) : 0;
+      for (let i = 0; i < n; i++) { const g = 1 - 2 * i / (n - 1), s = .55 * g + .45 * Math.sin(g * Math.PI / 2), y = s * w, x = c.lom ? x0 - c.lom * fade * Math.exp(-(y * y) / (sig * sig)) : x0, o = j * n + i, s0 = c.noi ? clamp(w0 > 1e-6 ? y / w0 : 0, -1, 1) : s; place(x, y, s0, out); M[o * 3] = out[0]; M[o * 3 + 1] = out[1]; M[o * 3 + 2] = out[2]; D[o] = i === 0 || i === n - 1 ? 0 : cach(w, C1[j], s); if (D0) D0[o] = Math.abs(y) >= w0 ? w0 - Math.abs(y) : cach(w0, O.C[j], s0); FX[o] = x; FY[o] = y; } }
     const N = H.normals(M, n, 1), T = new Float32Array(M.length), B = new Float32Array(M.length), L = c.spine.L, p = { x: 0, y: 0, s: 0, t: 0, d: 0, w: 0 };
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const o = j * n + i, q = o * 3, t = FX[o] / L, th = mix(c.day0, c.day1, smooth(0, .8, t)), d = D[o], e = d >= th / 2 ? 1 : Math.sqrt(Math.max(0, 1 - Math.pow(1 - d / (th / 2), 2))); let a = 0, b = 0;
-      if (rel && d > 0) { p.x = FX[o]; p.y = FY[o]; p.t = t; p.d = d; p.w = O.W[j]; p.s = p.w > 1e-6 ? p.y / p.w : 0; const r = rel(p); a = r[0]; b = r[1]; }
+      if (rel && d > 0 && (!D0 || D0[o] > 0)) { p.x = FX[o]; p.y = FY[o]; p.t = t; p.d = D0 ? D0[o] : d; p.w = O.W[j]; p.s = p.w > 1e-6 ? p.y / p.w : 0; const r = rel(p); a = r[0]; b = r[1]; }
       const u = th / 2 * e + a, v = th / 2 * e + b; for (let z = 0; z < 3; z++) { T[q + z] = M[q + z] + N[q + z] * u; B[q + z] = M[q + z] - N[q + z] * v; } }
-    return { n, k, M, N, T, B, D, FX, FY, O };
+    return { n, k, M, N, T, B, D, D0, FX, FY, O };
   }
   // Chỉ số tam giác thưa (bước st) để quét bản đồ độ cao
   function coarse(n, st) { const I = []; for (let j = 0; j + st < n; j += st) for (let i = 0; i + st < n; i += st) { const a = j * n + i, b = a + st, c = a + st * n, d = c + st; I.push(a, b, d, a, d, c); } return I; }
