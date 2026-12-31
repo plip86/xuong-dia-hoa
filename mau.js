@@ -5,7 +5,7 @@ var Mau = (function () {
   const chep = o => JSON.parse(JSON.stringify(o)), H = typeof module !== 'undefined' ? require('./hinh.js') : Hinh;
   const VAN = { kieu: 'sen', so: 12, rong: 1, cao: .6, chim: false, mat: 'trong', tu: 5, den: 94, phong: 100 };
   const VONG = { n: 9, xoay: 0, goc: 8, nang: 0, vuon: 100, cao: 60, a0: 40, a1: 48, phinh: 36, uon: 0, rong: 100, nhon: 52, bung: 46, eo: 52, that: 25, vai: 35, khum: 34, mep: 0, gon: 0, gonSo: 3, ranh: .5, xoan: 0, lom: 0, lomRong: 40, day0: 5, day1: 3, tn: 0, suong: 0, van: VAN, giua: { rong: 0, cao: 0 }, vien: { rong: 0, cao: 0, hai: false }, mau2: { kieu: 'khong', muc: 30 } };
-  const DE = { kieu: 'khong', cao: 8, rong: 100, chan: 92, cong: 0, eo: 45, mui: 0, muiSau: 40, vien: 'khong', vienRong: 6, vienNoi: .8, vuon: 60, roi: false };
+  const DE = { kieu: 'khong', cao: 8, rong: 100, chan: 92, cong: 0, eo: 45, mui: 0, muiSau: 40, vien: 'khong', vienRong: 6, vienNoi: .8, vuon: 60, roi: false, khac: true };
   const MAT = { kieu: 'nhuy', rong: 98, cao: 1.4, nen: false, nenCao: .8, tam: 'guong', tamRong: 62, tamCao: 1.6, hat: true, hatTo: 100, hatKieu: 'noi', so: 40, lop: 3, dai: 96, manh: .92, phan: 1.9, lech: 40, cong: 18, so2: 14, tang: 3, chim: 6, nguong: 50, phong: 100, bong: false };
   const CHU = { bat: true, noi: 'Phúc', phong: 'tay', dam: false, kieu: 'giua', co: 100, cao: 1.4, xoay: 0, dx: 0, dy: 0, cach: 'noi', lung: 'tron', o: 70, lap: 1, nguoc: false };
   const VIEN = { bat: true, kieu: 'hoi-van', o: 98, rong: 6.5, cao: 1, ke: true, dam: 100 };
