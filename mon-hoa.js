@@ -162,6 +162,7 @@
   function gieo() { const g = 1 + Math.floor(Math.random() * 99998); thay(Mau.ngau(d.loai, g, Hinh.rng), { giuMay: true }); }
   let gocCu = null; // bật vành thì gốc vòng cánh trong cùng lùi ra cho vành có chỗ đứng; tắt thì trả về đúng chỗ cũ
   function batVanh(co) { const v = d.vong[d.vong.length - 1]; d.vanh = co; if (co) { if (d.thanh < 4) d.thanh = 6; if (!Mau.det(d) && v.goc < 5) { gocCu = { id: d.tenTheo + v.a0, cu: v.goc }; v.goc = 5; } } else { if (gocCu && v.goc === 5 && gocCu.id === d.tenTheo + v.a0) v.goc = gocCu.cu; gocCu = null; } }
+  const phutLa = () => Math.max(5, Math.round(Math.PI * Math.pow(d.long / 100 * d.D / 2 + 2, 2) / (.15 * 30) / 60 / 5) * 5); // là cách nhau 0,15 mm, chạy 30 mm/s
   function themVong() { doi(() => { const t = d.vong[d.vong.length - 1], v = Mau.chep(t); v.van.anh = t.van.anh; v.xoay = (t.xoay + 50) % 100; v.vuon = Math.max(45, Math.round(t.vuon * .84)); v.goc = Math.max(-20, t.goc - (t.goc < 0 ? 0 : 5)); v.nang = Math.round((t.nang + .8) * 10) / 10; v.a0 = Math.min(80, Math.max(12, t.a0 + 9)); v.a1 = Math.min(100, t.a1 + 13); if (t.cao >= 96) { const k = d.vong.length / (d.vong.length + 1) + .06; for (const q of d.vong) q.cao = Math.max(24, Math.round(q.cao * k)); } v.cao = 100; d.vong.push(v); }); vong = d.vong.length - 1; hienTab(true); }
   function botVong() { doi(() => { const i = vong < 0 ? d.vong.length - 1 : vong; d.vong.splice(i, 1); const top = Math.max(...d.vong.map(v => v.cao)); for (const v of d.vong) v.cao = Math.min(100, Math.round(v.cao * 100 / top)); }); vong = -1; hienTab(true); }
 
@@ -184,6 +185,8 @@
     },
     anh: (w, hh) => XM.anhCanh('chinh', w, hh, .42, .78),
     phuMon: v => v.id === 'dia' ? `Ø${soVN(d.D, 0)} mm` : 'In riêng rồi chấm keo ghép vào rãnh đáy hoa',
+    noiBat: () => Mau.det(d) ? [] : [gat({ ten: 'Là láng lòng đĩa', lay: () => d.may.la !== false, dat: v => { d.may.la = v; } }), h('p', { class: 'mo' }, `File 3MF cài sẵn để máy là phẳng riêng mặt lòng (Ironing), không là lên cánh. In lâu thêm chừng ${phutLa()} phút.`)],
+    phutLa: () => Mau.det(d) ? 0 : phutLa(),
     tuDo: () => [gat({ ten: 'Tự đắp bụng cánh cho khỏi chống đỡ', lay: () => d.may.dap, dat: v => { d.may.dap = v; } }), K(() => d.may, 'goc', 'Độ dốc tối thiểu của mặt úp', 30, 60, 1, '°', { an: () => !d.may.dap, goi: 'Nhỏ hơn thì cánh thanh hơn nhưng mặt dưới dễ sần. PETG nên để từ 42°.' })],
     mo: 'Tăng “Dốc ở gốc” của cánh, tăng chiều cao hoa, hoặc nới “Mặt đế”.',
   });

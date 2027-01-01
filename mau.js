@@ -10,7 +10,7 @@ var Mau = (function () {
   const CHU = { bat: true, noi: 'Phúc', phong: 'tay', dam: false, kieu: 'giua', co: 100, cao: 1.4, xoay: 0, dx: 0, dy: 0, cach: 'noi', lung: 'tron', o: 70, lap: 1, nguoc: false };
   const VIEN = { bat: true, kieu: 'hoi-van', o: 98, rong: 6.5, cao: 1, ke: true, dam: 100 };
   const TRIEN = { bat: true, noi: 'Phúc', net: '', phong: 'tay', dam: false, noi0: 'canh', hinh: 'vuong', kieu: 'am', rong: 20, cao: 1, co: 100, xoay: 0, goc: 0, xa: 60, vien: 0, vienDoi: false, vong: 1, doc: 60, moi: true };
-  const MAY = { dau: .4, line: .42, lop: .2, goc: 42, dap: true, nhua: 'PETG', may: 'a1', bx: 256, by: 256, bz: 256 };
+  const MAY = { dau: .4, line: .42, lop: .2, goc: 42, dap: true, la: true, nhua: 'PETG', may: 'a1', bx: 256, by: 256, bz: 256 };
   // Màu đi theo cuộn nhựa: cuon là danh sách màu nhựa, gan cho biết phần nào dùng cuộn số mấy (đếm từ 0)
   const GAN = { canh: 0, canhb: 1, cot: 0, long: 0, guong: 1, nhuy: 1, phan: 1, hat: 1, hoavan: 1, trienvien: 1, chu: 2, trien: 2, de: 3, devien: 1 }; // khóa có thêm số (canh1, chu0) thì đè lên khóa chung
   const GOC = { loai: 'sen', ten: 'Đĩa hoa', tenTheo: '', D: 200, H: 52, long: 48, day: 2.4, thanh: 8, vanh: false, hat: 1, may: MAY, de: DE, mat: MAT, chu: [], vien: [], trien: [], vong: [VONG], cuon: ['#efa0bd', '#ecb93a', '#b3201a', '#3c8a4c'], gan: GAN };
