@@ -54,7 +54,7 @@ var HuongDan = (function () {
         ['Muốn đầu cánh tròn như mai, nhọn như sen', 'Thanh "Đầu cánh". Khía như hoa đào thì bấm dáng "Đào khía" hoặc "Trái tim".'],
         ['Muốn cánh cong mềm, bớt cứng', 'Tăng "Khum lòng cánh", rồi "Độ bầu" trong Chỉnh sâu, mục Độ cong.'],
         ['Muốn mép cánh gợn như lụa', 'Chỉnh sâu, mục Mặt cánh, "Gợn sóng mép".'],
-        ['Muốn tự nắn từng chỗ', 'Chỉnh sâu, mục Nắn cánh bằng tay, kéo các nút tròn trên hình.'],
+        ['Muốn tự nắn từng chỗ', 'Hai hình cánh ở đầu tab Cánh: kéo các nút tròn. Hình nhìn thẳng nắn bề ngang, đầu cánh. Hình nhìn nghiêng nắn độ dốc, độ cong, cánh vươn xa hay cao.'],
         ['Thanh kéo không đi xa hơn được', 'App chặn ở khoảng còn đẹp. Muốn đi tiếp thì bật "Cho kéo quá tay" trong Chỉnh sâu, hoặc gõ thẳng số vào ô.'],
       ] }, 'Vân cánh: chọn kiểu gân, rồi chỉnh số gân và độ nổi. Nổi dưới 0,4 mm thì in ra khó thấy.'] },
       { k: 'mat', ten: 'Mặt hoa', bai: ['Phần giữa đĩa: để trơn, nhụy hoa, trống đồng, chữ Thọ, song hỷ, hoặc ảnh của mình.', { bang: [
