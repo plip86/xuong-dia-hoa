@@ -5,7 +5,7 @@ var HuongDan = (function () {
   const NHO = ['nhỏ', 'to'], MONG = ['mỏng', 'dày'], NOI = ['mỏng', 'nổi cao'], IT = ['ít', 'nhiều'], THAP = ['thấp', 'cao'], NGAN = ['ngắn', 'dài'], CHAT = ['chặt', 'lỏng'];
   const HAI = {
     'Bề rộng phần giữa': ['gọn', 'gần kín lòng'], 'Độ cao phần giữa': THAP, 'Hạt to nhỏ': ['hạt nhỏ', 'hạt to'], 'Số tua mỗi lớp': ['thưa', 'dày'], 'Số lớp': IT, 'Chiều dài': NGAN, 'Độ nổi': NOI, 'Bề ngang tua': ['mảnh', 'to'], 'Đầu tua': NHO, 'Độ cong': ['cong bên này', 'cong bên kia'], 'Dài ngắn lộn xộn': ['đều nhau', 'cái dài cái ngắn'], 'Gương dày': MONG, 'Bề rộng': NHO, 'Số tia mặt trời': IT, 'Số chim Lạc': IT, 'Số cánh': ['thưa', 'dày'], 'Số tầng': IT, 'Ngưỡng tách nét': ['lấy ít nét', 'lấy nhiều nét'], 'Phóng ảnh': NHO,
-    'Lòng đĩa rộng': ['lòng nhỏ, cánh dài', 'lòng to, cánh ngắn'], 'Vành quanh lòng': ['không vành', 'vành to'], 'Đáy dày': ['mỏng, nhẹ', 'dày, chắc'], 'Cỡ chữ': NHO, 'Sang phải': ['qua trái', 'qua phải'], 'Lên trên': ['xuống dưới', 'lên trên'], 'Bán kính vòng chữ': ['sát tâm', 'ra ngoài'], 'Lặp lại': ['một lần', 'nhiều lần'],
+    'Lòng đĩa rộng': ['lòng nhỏ, cánh dài', 'lòng to, cánh ngắn'], 'Vành cao': ['vành mỏng', 'vành cao'], 'Đáy dày': ['mỏng, nhẹ', 'dày, chắc'], 'Cỡ chữ': NHO, 'Sang phải': ['qua trái', 'qua phải'], 'Lên trên': ['xuống dưới', 'lên trên'], 'Bán kính vòng chữ': ['sát tâm', 'ra ngoài'], 'Lặp lại': ['một lần', 'nhiều lần'],
     'Đường kính dải': ['ôm sát chữ', 'nở ra cánh'], 'Bề rộng dải': ['hẹp', 'rộng'], 'Nét đậm': ['nét mảnh', 'nét đậm'], 'Cỡ dấu': NHO, 'Vòng cánh thứ': ['ngoài cùng', 'trong cùng'], 'Vị trí dọc cánh': ['gần gốc', 'gần đầu'], 'Cách tâm': ['ngay giữa', 'sát mép lòng'], 'Cỡ chữ trong dấu': NHO, 'Viền dày': ['mảnh', 'dày'],
     'Chiều cao đế': THAP, 'Mặt đế': ['thu vô', 'rộng ra'], 'Lá dày': MONG, 'Lá rộng': NHO, 'Chân đế': ['chân nhỏ', 'chân rộng'], 'Thành đế phình ra': ['lõm vào', 'phình ra'], 'Eo thắt': ['thắt nhỏ', 'không thắt'], 'Số múi': IT, 'Số thùy lá': IT, 'Múi sâu': ['phẳng', 'múi rõ'], 'Số lá đài': IT, 'Lá đài dài': NGAN, 'Lá đài rộng': ['thon', 'bầu'], 'Dải cao': ['hẹp', 'cao'], 'Số giọt mỗi cánh': ['không có', 'nhiều'],
     'Độ nổi hoa văn': NOI, 'Độ nổi viền': NOI, 'Nền dày': MONG, 'Độ hở lòng nhẫn': ['ôm khít chuối', 'rộng rãi'], 'Độ hở rãnh trượt': CHAT, 'Thành nhẫn dày': ['mảnh', 'chắc'], 'Nhẫn cao': THAP, 'Ngàm nằm trên tâm mặt': ['ngay giữa', 'lên cao'], 'Đẩy mặt ra xa chuối': ['sát nải', 'xa nải'], 'Bề ngang nải': ['nải nhỏ', 'nải to'],
@@ -17,7 +17,7 @@ var HuongDan = (function () {
   // Khoảng còn đẹp của thanh kéo, theo món rồi "phần/tên thanh": hàm(mức gốc) → [từ, tới]. Bật "Cho kéo quá tay" thì mở hết.
   const quanh = (a, b) => g => [g - a, g + (b === undefined ? a : b)], tu = (a, b) => () => [a, b];
   const DEP = { hoa: {
-    'mat/Bề rộng phần giữa': quanh(24), 'mat/Độ cao phần giữa': tu(.8, 5), 'mat/Hạt to nhỏ': quanh(35), 'mat/Số tua mỗi lớp': tu(12, 60), 'mat/Chiều dài': tu(50, 100), 'mat/Bề ngang tua': tu(.84, 1.6), 'mat/Đầu tua': tu(1.2, 3.2), 'mat/Độ cong': tu(-45, 45), 'mat/Dài ngắn lộn xộn': tu(0, 60), 'mat/Độ nổi': tu(.6, 2.4), 'mat/Bề rộng': tu(60, 100), 'mat/Lòng đĩa rộng': quanh(12, 10), 'mat/Vành quanh lòng': tu(2, 14), 'mat/Đáy dày': tu(1.6, 4),
+    'mat/Bề rộng phần giữa': quanh(24), 'mat/Độ cao phần giữa': tu(.8, 5), 'mat/Hạt to nhỏ': quanh(35), 'mat/Số tua mỗi lớp': tu(12, 60), 'mat/Chiều dài': tu(50, 100), 'mat/Bề ngang tua': tu(.84, 1.6), 'mat/Đầu tua': tu(1.2, 3.2), 'mat/Độ cong': tu(-45, 45), 'mat/Dài ngắn lộn xộn': tu(0, 60), 'mat/Độ nổi': tu(.6, 2.4), 'mat/Bề rộng': tu(60, 100), 'mat/Lòng đĩa rộng': quanh(12, 10), 'mat/Vành cao': tu(3, 14), 'mat/Đáy dày': tu(1.6, 4),
     'chu/Cỡ chữ': (g, o) => o.dv === '%' ? [50, 130] : [6, 20], 'chu/Độ nổi': tu(.6, 3), 'chu/Sang phải': tu(-25, 25), 'chu/Lên trên': tu(-25, 25), 'chu/Bán kính vòng chữ': quanh(30, 25), 'chu/Lặp lại': tu(1, 6),
     'trien/Bề rộng dải': tu(6, 20), 'trien/Độ nổi': tu(.6, 2), 'trien/Nét đậm': tu(80, 170), 'trien/Cỡ dấu': quanh(12, 24), 'trien/Vị trí dọc cánh': tu(40, 85), 'trien/Cỡ chữ trong dấu': tu(60, 115), 'trien/Viền dày': tu(0, 2.4),
     'de/Chiều cao đế': g => [Math.max(4, g * .4), g * 2], 'de/Mặt đế': quanh(20), 'de/Lá dày': tu(1.2, 3.6), 'de/Lá rộng': tu(105, 160), 'de/Chân đế': quanh(30), 'de/Thành đế phình ra': tu(-30, 60), 'de/Eo thắt': g => [Math.min(g, 45), 100], 'de/Múi sâu': tu(0, 60), 'de/Lá đài dài': tu(35, 90), 'de/Lá đài rộng': tu(75, 130), 'de/Dải cao': tu(5, 20), 'de/Độ nổi': tu(.4, 1.4),
@@ -60,7 +60,7 @@ var HuongDan = (function () {
       { k: 'mat', ten: 'Mặt hoa', bai: ['Phần giữa đĩa: để trơn, nhụy hoa, trống đồng, chữ Thọ, song hỷ, hoặc ảnh của mình.', { bang: [
         ['Muốn lòng đĩa rộng để bày đồ', 'Chỉnh sâu, "Lòng đĩa rộng".'],
         ['Muốn đĩa cứng hơn', 'Chỉnh sâu, "Đáy dày".'],
-        ['Muốn có vành tròn quanh lòng', 'Kéo "Vành quanh lòng", và để gốc cánh lùi ra khỏi lòng ít nhất 4 mm. Cánh ôm sát lòng thì vành nằm khuất.'],
+        ['Muốn có vành tròn quanh lòng', 'Ở "Mép lòng đĩa" bấm "Có vành tròn", rồi kéo "Vành cao". Bấm "Cánh mọc thẳng lên" là hết vành.'],
         ['Có chữ lớn ở giữa', 'Chọn mặt trơn hoặc mặt có gương, tua nhụy ngắn lại cho đỡ rối.'],
       ] }] },
       { k: 'chu', ten: 'Chữ', bai: [{ bang: [
