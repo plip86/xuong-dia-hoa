@@ -65,6 +65,17 @@ var Canh = (function () {
       const u = th / 2 * e + a, v = th / 2 * e + b; for (let z = 0; z < 3; z++) { T[q + z] = M[q + z] + N[q + z] * u; B[q + z] = M[q + z] - N[q + z] * v; } }
     return { n, k, M, N, T, B, D, D0, FX, FY, O };
   }
+  // Lớp nằm trong thân cánh, để cắt những gì chọc lên từ bên dưới. Lưới n × n cùng kiểu với grid, nới mỗi bên e mm, kéo dài lui mm về phía trong gốc.
+  // ke: dùng cho cốt đĩa. Ở gốc thì lớp này nằm ngay dưới mặt trên và chạy ngang vào trong, để lòng đĩa nối liền với gốc cánh, không lòi mặt cắt của gốc.
+  function ruot(c, n, e, lui, ke) {
+    const L = c.spine.L, place = placer(c), P = new Float32Array(n * n * 3), A = [0, 0, 0], sn = ke ? 0 : Math.sin(c.spine.a[0]), cs = ke ? 1 : Math.cos(c.spine.a[0]), xa = [], nua = t => mix(c.day0, c.day1, smooth(0, .8, t)) / 2;
+    const m = Math.max(2, Math.round((n - 1) * .22)); for (let j = 0; j < n; j++) xa.push(j < m ? -lui * (1 - j / m) : L * (ke ? Math.pow((j - m) / (n - 1 - m), 1.5) : (j - m) / (n - 1 - m))); // hàng m nằm đúng ngay gốc cánh
+    for (let j = 0; j < n; j++) { const x = xa[j], x0 = Math.max(0, x), w = Math.max(0, c.half * halfWidth(c, x0 / L) + (c.noi ? c.noi(x0) : 0)); for (let i = 0; i < n; i++) { const y = (w + e) * (1 - 2 * i / (n - 1)), o = (j * n + i) * 3; place(x0, y, w > .05 ? clamp(y / w, -1, 1) : Math.sign(y), A); P[o] = A[0]; P[o + 1] = A[1]; P[o + 2] = A[2]; } }
+    const N = H.normals(P, n, 1); for (let i = 0; i < n; i++) for (let z = 0; z < 3; z++) { const q = ((m + 1) * n + i) * 3 + z; for (let j = 0; j <= m; j++) N[(j * n + i) * 3 + z] = N[q]; } // trước gốc chưa có mặt: mượn pháp tuyến của hàng đầu
+    // giữa cánh thì lớp này nằm sát mặt giữa cho cách đều hai mặt, ra tới mép thì hạ xuống để mép cánh nổi rõ trên cái nằm dưới
+    for (let j = 0; j < n; j++) { const x = xa[j], t = Math.max(0, x) / L, trong = .08 + (c.van.chim ? Math.min(.4, c.van.cao * .6) : 0), w = Math.max(0, c.half * halfWidth(c, t) + (c.noi ? c.noi(Math.max(0, x)) : 0)), lx = Math.min(0, x); for (let i = 0; i < n; i++) { const y = Math.abs((w + e) * (1 - 2 * i / (n - 1))), sau = mix(trong, Math.min(.5, nua(t) * .76), smooth(w - 2, w, y)), ha = ke ? mix(-(nua(t) - .2), sau, smooth(0, 6, x)) : sau, o = (j * n + i) * 3; for (let z = 0; z < 3; z++) P[o + z] -= N[o + z] * ha; P[o] += lx * cs; P[o + 2] += lx * sn; } }
+    return P;
+  }
   // Chỉ số tam giác thưa (bước st) để quét bản đồ độ cao
   function coarse(n, st) { const I = []; for (let j = 0; j + st < n; j += st) for (let i = 0; i + st < n; i += st) { const a = j * n + i, b = a + st, c = a + st * n, d = c + st; I.push(a, b, d, a, d, c); } return I; }
 
@@ -75,6 +86,6 @@ var Canh = (function () {
     const tri = H.adapt(k, (a, b, m) => { const A = a * 3, C = b * 3, Q = m * 3, i = m % n; if (S && ((S[a] > 0) !== (S[b] > 0) || (S[m] > 0) !== (S[a] > 0))) return 9; let e = Math.max(tilt(T, NT, A, C, Q), tilt(B, NB, A, C, Q)); if (i === 0 || i === n - 1 || m < n) e = Math.max(e, chord(T, A, C, Q)); return e; }, tol);
     return H.slab(tri, T, B, NT, NB, S, i => i >= last ? last : i); // hàng cuối dồn về một điểm: đầu cánh
   }
-  return { spine, along, halfWidth, outline, placer, grid, coarse, solid };
+  return { spine, along, halfWidth, outline, placer, grid, ruot, coarse, solid };
 })();
 if (typeof module !== 'undefined') module.exports = Canh;

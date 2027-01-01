@@ -60,6 +60,7 @@ var HuongDan = (function () {
       { k: 'mat', ten: 'Mặt hoa', bai: ['Phần giữa đĩa: để trơn, nhụy hoa, trống đồng, chữ Thọ, song hỷ, hoặc ảnh của mình.', { bang: [
         ['Muốn lòng đĩa rộng để bày đồ', 'Chỉnh sâu, "Lòng đĩa rộng".'],
         ['Muốn đĩa cứng hơn', 'Chỉnh sâu, "Đáy dày".'],
+        ['Muốn có vành tròn quanh lòng', 'Kéo "Vành quanh lòng", và để gốc cánh lùi ra khỏi lòng ít nhất 4 mm. Cánh ôm sát lòng thì vành nằm khuất.'],
         ['Có chữ lớn ở giữa', 'Chọn mặt trơn hoặc mặt có gương, tua nhụy ngắn lại cho đỡ rối.'],
       ] }] },
       { k: 'chu', ten: 'Chữ', bai: [{ bang: [
