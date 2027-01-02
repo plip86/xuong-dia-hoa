@@ -67,7 +67,7 @@ var HuongDan = (function () {
       ] }] },
       { k: 'mat', ten: 'Mặt hoa', bai: ['Phần giữa đĩa: để trơn, nhụy hoa, trống đồng, chữ Thọ, song hỷ, hoặc ảnh của mình.', { bang: [
         ['Muốn lòng đĩa rộng để bày đồ', 'Kéo "Đường kính lòng đĩa" ngay đầu tab Mặt hoa.'],
-        ['Muốn hoa văn giữa lòng to ra', 'Kéo "Đường kính hoa văn". To hơn lòng đĩa thì lòng đĩa tự nở theo, cánh lùi ra.'],
+        ['Muốn hoa văn giữa lòng to ra', 'Kéo "Đường kính hoa văn". Lòng đĩa giữ nguyên cỡ, to hơn lòng thì hoa văn trải lên chân cánh.'],
         ['Muốn đĩa cứng hơn', 'Chỉnh sâu, "Đáy dày".'],
         ['Muốn có vành tròn quanh lòng', 'Ở "Mép lòng đĩa" bấm "Có vành tròn", rồi kéo "Vành cao". Bấm "Cánh mọc thẳng lên" là hết vành.'],
         ['Có chữ lớn ở giữa', 'Chọn mặt trơn hoặc mặt có gương, tua nhụy ngắn lại cho đỡ rối.'],
@@ -79,7 +79,7 @@ var HuongDan = (function () {
         ['Mặt đĩa phẳng, chữ khác màu', 'Chỉnh sâu, "Cách làm chữ", chọn Khảm phẳng. Cần máy in nhiều màu.'],
       ] }] },
       { k: 'trien', ten: 'Triện', bai: [{ bang: [
-        ['Dải viền', 'Vòng hoa văn quanh lòng đĩa. "Đường kính dải" kéo to nhỏ. Đĩa sen thì kéo to lòng đĩa nở theo, Mai và Đào thì dải nằm luôn lên cánh. "Bề rộng dải" làm dải dày hơn.'],
+        ['Dải viền', 'Vòng hoa văn quanh lòng đĩa. "Đường kính dải" kéo to nhỏ. Lòng đĩa giữ nguyên cỡ, kéo to hơn lòng thì dải nằm lên cánh. "Bề rộng dải" làm dải dày hơn.'],
         ['Dấu triện', 'Con dấu đóng trên từng cánh, trong lòng, hoặc dưới đáy. Dưới đáy hợp để khắc tên shop.'],
       ] }] },
       { k: 'de', ten: 'Đế', bai: ['Không đế là đĩa nằm sát bàn. Vành và múi hoa nhấc đĩa lên một chút. Chân cao hợp để bày trái cây. Lá sen là tấm lá lót dưới hoa. Đài lá là mấy lá xanh ôm dưới cánh.', { bang: [
