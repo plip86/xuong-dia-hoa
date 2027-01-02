@@ -6,7 +6,7 @@ var Tet = (function () {
 
   // ---------- Máy nặn ----------
   let X = null, dang = null, goc = ''; if (!node) try { goc = new URL('.', self.location.href).href; } catch (e) { goc = ''; }
-  const TEP = 'nan.wasm?v=702f95c6', nap = buf => X ? Promise.resolve() : dang || (dang = (async () => { const b = buf || (node ? require('fs').readFileSync(__dirname + '/' + TEP) : await (async () => { const r = await fetch(goc + TEP); if (!r.ok) throw new Error('Không tải được máy nặn, mã ' + r.status); return r.arrayBuffer(); })()), x = (await WebAssembly.instantiate(b, {})).instance.exports; if (x.so_tui() !== DS_TUI.length || x.so_de() !== DS_DE.length) throw new Error('Máy nặn khác bản với trang, tải lại trang giúp'); X = x; })().catch(e => { dang = null; throw e; }));
+  const TEP = 'nan.wasm?v=840231ed', nap = buf => X ? Promise.resolve() : dang || (dang = (async () => { const b = buf || (node ? require('fs').readFileSync(__dirname + '/' + TEP) : await (async () => { const r = await fetch(goc + TEP); if (!r.ok) throw new Error('Không tải được máy nặn, mã ' + r.status); return r.arrayBuffer(); })()), x = (await WebAssembly.instantiate(b, {})).instance.exports; if (x.so_tui() !== DS_TUI.length || x.so_de() !== DS_DE.length) throw new Error('Máy nặn khác bản với trang, tải lại trang giúp'); X = x; })().catch(e => { dang = null; throw e; }));
   const F32 = () => new Float32Array(X.memory.buffer), I32 = () => new Int32Array(X.memory.buffer), U8 = () => new Uint8Array(X.memory.buffer);
 
   // Thứ tự tham số phải trùng ts_tui.h và canhde.h của máy nặn. [tên, giá trị gốc, nhỏ nhất, lớn nhất, 1 nếu chỉ nhận số nguyên]

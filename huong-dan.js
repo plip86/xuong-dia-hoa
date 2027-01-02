@@ -57,11 +57,12 @@ var HuongDan = (function () {
         ['Cánh tự nắn: kéo các nút tròn', 'Hình nhìn thẳng nắn bề ngang, đầu cánh. Hình nhìn nghiêng nắn độ dốc, độ cong, cánh vươn xa hay cao.'],
         ['Cánh tự nắn: thanh kéo không đi xa hơn được', 'App chặn ở khoảng còn đẹp. Muốn đi tiếp thì bật "Cho kéo quá tay" trong Chỉnh sâu, hoặc gõ thẳng số vào ô.'],
       ] }] },
-      { k: 'treo', ten: 'Mặt treo phía trước', bai: ['Mặt tròn có chữ, treo ngay giữa phía trước đĩa sen. Mặt và móc in rời, nằm sẵn trong file in.', { bang: [
+      { k: 'treo', ten: 'Mặt treo phía trước', bai: ['Mặt tròn có chữ, treo ngay giữa phía trước đĩa sen. Mặt và nhẫn treo in rời, nằm sẵn trong file in.', { bang: [
         ['Đổi chữ', 'Gõ thẳng vào ô chữ, hoặc bấm Phúc, Lộc, Thọ có sẵn. Gõ chữ nào cũng được, Enter để xuống dòng.'],
-        ['Ráp vào đĩa', 'Đẩy lưỡi móc vào rãnh sau lưng mặt, đẩy lên cho chặt, rồi gài móc qua đầu cánh chính giữa phía trước.'],
-        ['Móc chặt quá hoặc lỏng quá', 'Chỉnh sâu, "Rãnh trượt hở". Mỗi lần đổi 0,05 mm là thấy khác.'],
-        ['Đổi cỡ đĩa hay dáng cánh', 'Móc tự tính lại theo đầu cánh mới, nhớ in lại móc.'],
+        ['Ráp vào đĩa', 'Tròng nhẫn vào đầu cánh chính giữa phía trước, hơi lắc nhẹ cho qua cái mỏ đầu cánh, đẩy xuống tới khi khít. Úp lưng mặt vào lưỡi nhẫn rồi kéo mặt xuống là ăn rãnh.'],
+        ['Mặt trượt vào nhẫn chặt quá hoặc lỏng quá', 'Chỉnh sâu, "Rãnh trượt hở". Mỗi lần đổi 0,05 mm là thấy khác.'],
+        ['Đổi cỡ đĩa hay dáng cánh', 'Nhẫn tự nặn lại theo đầu cánh mới, nhớ in lại nhẫn. Đĩa thấp thì rãnh sau lưng mặt cũng đổi chỗ, in lại luôn cái mặt.'],
+        ['Mặt cao hay thấp', 'Mặt tự nằm ngang giữa thân hoa. Muốn đổi thì Chỉnh sâu, "Treo cao hay thấp". Mặt to gần bằng chiều cao đĩa thì bị đội lên, thu nhỏ "Cỡ mặt" lại.'],
         ['Không muốn treo nữa', 'Tắt nút "Treo mặt" ở đầu phần này.'],
       ] }] },
       { k: 'mat', ten: 'Mặt hoa', bai: ['Phần giữa đĩa: để trơn, nhụy hoa, trống đồng, chữ Thọ, song hỷ, hoặc ảnh của mình.', { bang: [
@@ -97,14 +98,6 @@ var HuongDan = (function () {
       LO,
       { k: 'nhan', ten: 'Nhẫn và cỡ nải', bai: [{ bang: [['Rãnh trượt', 'Đẩy nhẫn vào rãnh sau mặt là dính, tháo ra được.'], ['Dán keo', 'Nhẫn có đế phẳng, chấm keo vào lưng mặt.']] }] },
       FILE,
-    ],
-    moc: [
-      { ten: 'Làm một móc khóa', bai: [{ buoc: ['Tab Mẫu: chọn xe máy hay ô tô, rồi chọn mẫu.', 'Tab Chữ: gõ tên khách hoặc chữ muốn tặng.', 'Tab Mặt sau: khắc biển số, số điện thoại hoặc chữ khác.', 'Bấm "Lấy file in". Một bàn in được nhiều cái, mỗi cái một chữ cũng được.'] }] },
-      LO, FILE,
-    ],
-    con: [
-      { ten: 'Làm thú có khớp', bai: [{ buoc: ['Tab Chọn con: lướt hoặc gõ tên để tìm.', 'Tab Tự ráp: ghép đầu, mình, nón, đuôi của các con khác nhau.', 'Tab Màu, cỡ: đổi màu, phóng to thu nhỏ.', 'Bấm "Lấy file in".'] }, 'In xong bẻ nhẹ từng khớp cho rời ra. Đừng bật chống đỡ hay viền bám, khớp sẽ dính liền.'] },
-      LO, FILE,
     ],
     tui: [
       { ten: 'Làm một túi tài lộc', bai: [{ buoc: ['Tab Mẫu: chọn túi vải, chum hoặc hồ lô.', 'Tab Mặt chữ: đổi chữ, hoặc nạp logo của mình.', 'Tab Dây, nơ và tab Nắp vàng: đổi kiểu nơ, tua, đống vàng.', 'Tab Cỡ, ráp: chọn cỡ và cách in.', 'Bấm "Lấy file in". Túi chia thành vài mảnh, in xong ráp lại theo tờ hướng dẫn kèm trong file ZIP.'] }] },
