@@ -104,8 +104,8 @@ var HuongDan = (function () {
       LO, FILE,
     ],
     thu: [
-      { ten: 'Làm một con móc khóa', bai: [{ buoc: ['Tab Chọn con: bấm con ưng ý. Lọc theo nhóm, theo 12 con giáp hoặc gõ tên.', 'Tab Màu, cỡ: đổi màu cho khớp cuộn nhựa đang có.', 'Bấm "Lắc thử" dưới hình để coi khớp chạy.', 'Bấm "Lấy file in", in Miếng thử khe khớp trước, rồi bấm "Đầy một bàn".'] }] },
-      { k: 'dau', ten: 'Tự ráp con khác', bai: ['Con nào chưa có sẵn thì chọn con gần giống rồi đổi từng phần.', { bang: [['Đầu, tai', 'Tai, sừng, mào, bờm và dáng đầu.'], ['Mặt', 'Mõm, mỏ, mắt, miệng, hoa văn.'], ['Tay, chân', 'Bàn tay thú, cánh, vây, móng guốc. Thêm nơ, tim, sao, đồng xu.'], ['Đuôi', 'Kiểu đuôi, số đốt, chóp đuôi, xen màu.'], ['Màu từng chỗ', 'Nằm cuối mỗi mục, chọn cuộn nhựa cho riêng chỗ đó.']] }, 'Bí ý tưởng thì bấm "Trộn đại một con" vài lần.'] },
+      { ten: 'Làm một con móc khóa', bai: [{ buoc: ['Tab Chọn con: bấm con ưng ý. Lọc theo nhóm, theo 12 con giáp hoặc gõ tên vào ô tìm.', 'Tab Màu, cỡ: đổi màu cho khớp cuộn nhựa đang có.', 'Bấm "Lắc thử" dưới hình để coi khớp chạy.', 'Bấm "Lấy file in", in Miếng thử khe khớp trước, rồi bấm "Đầy một bàn".'] }] },
+      { k: 'dau', ten: 'Tự ráp con khác', bai: ['Con nào chưa có sẵn thì chọn con gần giống rồi đổi từng phần.', { bang: [['Đầu, tai', 'Tai, sừng, mào, bờm và dáng đầu.'], ['Mặt', 'Mõm, mỏ, mắt, miệng, hoa văn.'], ['Tay, chân', 'Bàn tay thú, cánh, vây, càng, móng guốc, hai đầu phụ. Thêm nơ, tim, sao, đồng xu.'], ['Đuôi', 'Kiểu đuôi, số đốt, chóp đuôi, xen màu. Một con có tối đa năm chuỗi đuôi.'], ['Màu từng chỗ', 'Nằm cuối mỗi mục, chọn cuộn nhựa cho riêng chỗ đó.']] }, 'Bí ý tưởng thì bấm "Trộn đại một con" vài lần.'] },
       { k: 'co', ten: 'Khe khớp và cỡ', bai: ['Khe khớp là khoảng hở để mấy đốt không dính nhau. Mặc định 0,45 mm.', { bang: [['Khớp dính, bẻ mới ra', 'Tăng khe lên 0,5 hoặc 0,55.'], ['Khớp lỏng lẻo', 'Giảm khe xuống 0,4.'], ['Muốn con to hơn, nhỏ hơn', 'Kéo thanh Cỡ ở đây. Phóng to thu nhỏ trong phần mềm cắt lớp thì khe đổi theo.']] }] },
       FILE,
     ],

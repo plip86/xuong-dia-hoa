@@ -13,7 +13,7 @@
   Object.assign(XM, { denNha, denVe, denFile });
 
   // ---------- Màn chọn món ----------
-  let loc = ''; const MO_TA = { hoa: ['Sen, mai, đào, 14 mẫu có sẵn', 'Làm đĩa'], treo: ['Mặt chữ và nhẫn mọi cỡ nải', 'Làm mặt'], tui: ['Nơ, tua, mặt chữ, nắp vàng nhấc ra được', 'Làm túi'], duong: ['Tượng dê Đinh Mùi, một con hoặc ba con', 'Làm dê'], thu: ['64 con có khớp lắc được, tự ráp thêm con mới', 'Làm móc khóa'] };
+  let loc = ''; const MO_TA = { hoa: ['Sen, mai, đào, 14 mẫu có sẵn', 'Làm đĩa'], treo: ['Mặt chữ và nhẫn mọi cỡ nải', 'Làm mặt'], tui: ['Nơ, tua, mặt chữ, nắp vàng nhấc ra được', 'Làm túi'], duong: ['Tượng dê Đinh Mùi, một con hoặc ba con', 'Làm dê'], thu: ['439 con thú có khớp, từ thú thật tới thần thoại, cổ tích', 'Làm móc khóa'] };
   const khiNao = x => { if (!x.luc) return x.ngay || ''; const p = (Date.now() - x.luc) / 6e4, a = new Date(x.luc), n = new Date(); if (p < 5) return 'vừa xong'; if (p < 60) return Math.round(p) + ' phút trước'; const ng = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); return ng < 1 ? 'hôm nay' : ng < 2 ? 'hôm qua' : a.toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric' }); };
   function veNha() {
     const L = XM.daLuu().map(x => Object.assign({ mon0: x.mon || (x.d && x.d.mon) || XM.laBanVe(x.d) || 'hoa' }, x)).filter(x => XM.MON[x.mon0]), co = [...new Set(L.map(x => x.mon0))]; if (!co.includes(loc)) loc = '';
