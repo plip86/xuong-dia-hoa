@@ -103,6 +103,12 @@ var HuongDan = (function () {
       { ten: 'Làm một túi tài lộc', bai: [{ buoc: ['Tab Mẫu: chọn túi vải, chum hoặc hồ lô.', 'Tab Mặt chữ: đổi chữ, hoặc nạp logo của mình.', 'Tab Dây, nơ và tab Nắp vàng: đổi kiểu nơ, tua, đống vàng.', 'Tab Cỡ, ráp: chọn cỡ và cách in.', 'Bấm "Lấy file in". Túi chia thành vài mảnh, in xong ráp lại theo tờ hướng dẫn kèm trong file ZIP.'] }] },
       LO, FILE,
     ],
+    thu: [
+      { ten: 'Làm một con móc khóa', bai: [{ buoc: ['Tab Chọn con: bấm con ưng ý. Lọc theo nhóm, theo 12 con giáp hoặc gõ tên.', 'Tab Màu, cỡ: đổi màu cho khớp cuộn nhựa đang có.', 'Bấm "Lắc thử" dưới hình để coi khớp chạy.', 'Bấm "Lấy file in", in Miếng thử khe khớp trước, rồi bấm "Đầy một bàn".'] }] },
+      { k: 'dau', ten: 'Tự ráp con khác', bai: ['Con nào chưa có sẵn thì chọn con gần giống rồi đổi từng phần.', { bang: [['Đầu, tai', 'Tai, sừng, mào, bờm và dáng đầu.'], ['Mặt', 'Mõm, mỏ, mắt, miệng, hoa văn.'], ['Tay, chân', 'Bàn tay thú, cánh, vây, móng guốc. Thêm nơ, tim, sao, đồng xu.'], ['Đuôi', 'Kiểu đuôi, số đốt, chóp đuôi, xen màu.'], ['Màu từng chỗ', 'Nằm cuối mỗi mục, chọn cuộn nhựa cho riêng chỗ đó.']] }, 'Bí ý tưởng thì bấm "Trộn đại một con" vài lần.'] },
+      { k: 'co', ten: 'Khe khớp và cỡ', bai: ['Khe khớp là khoảng hở để mấy đốt không dính nhau. Mặc định 0,45 mm.', { bang: [['Khớp dính, bẻ mới ra', 'Tăng khe lên 0,5 hoặc 0,55.'], ['Khớp lỏng lẻo', 'Giảm khe xuống 0,4.'], ['Muốn con to hơn, nhỏ hơn', 'Kéo thanh Cỡ ở đây. Phóng to thu nhỏ trong phần mềm cắt lớp thì khe đổi theo.']] }] },
+      FILE,
+    ],
     duong: [
       { ten: 'Làm một con dê vàng', bai: [{ buoc: ['Tab Mẫu: chọn một con hoặc ba con.', 'Tab Con dê: đổi dáng, hướng đầu, sừng và lông.', 'Tab Đồ đeo và Núi vàng: thêm bớt xu, thỏi vàng.', 'Tab Bệ, chữ: sửa chữ trên biển, khắc tên shop dưới đáy.', 'Bấm "Lấy file in".'] }, 'In nhựa silk gold, in chậm thì mặt mới bóng.'] },
       LO, FILE,
