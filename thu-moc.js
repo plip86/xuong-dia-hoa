@@ -5,7 +5,7 @@ var ThuMoc = (function () {
   const node = typeof module !== 'undefined', H = node ? require('./hinh.js') : Hinh, T0 = node ? require('./treo.js') : Treo, DS = node ? require('./thu-ds.js') : THU_MOC_DS, { clamp } = H, chep = x => JSON.parse(JSON.stringify(x));
   // ---------- Máy nặn ----------
   let X = null, dang = null, goc = ''; if (!node) try { goc = new URL('.', self.location.href).href; } catch (e) { goc = ''; }
-  const TEP = 'thu.wasm?v=117b620c', nap = buf => X ? Promise.resolve() : dang || (dang = (async () => { const b = buf || (node ? require('fs').readFileSync(__dirname + '/' + TEP) : await (async () => { const r = await fetch(goc + TEP); if (!r.ok) throw new Error('Không tải được máy nặn, mã ' + r.status); return r.arrayBuffer(); })()), x = (await WebAssembly.instantiate(b, {})).instance.exports; if (x.so() !== DS.tham.length) throw new Error('Máy nặn khác bản với trang, tải lại trang giúp'); X = x; })().catch(e => { dang = null; throw e; }));
+  const TEP = 'thu.wasm?v=a53841a2', nap = buf => X ? Promise.resolve() : dang || (dang = (async () => { const b = buf || (node ? require('fs').readFileSync(__dirname + '/' + TEP) : await (async () => { const r = await fetch(goc + TEP); if (!r.ok) throw new Error('Không tải được máy nặn, mã ' + r.status); return r.arrayBuffer(); })()), x = (await WebAssembly.instantiate(b, {})).instance.exports; if (x.so() !== DS.tham.length) throw new Error('Máy nặn khác bản với trang, tải lại trang giúp'); X = x; })().catch(e => { dang = null; throw e; }));
   const F32 = () => new Float32Array(X.memory.buffer), I32 = () => new Int32Array(X.memory.buffer), U8 = () => new Uint8Array(X.memory.buffer);
 
   // ---------- Tham số ----------
